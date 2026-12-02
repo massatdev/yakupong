@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dj2tr11m3hst"]
+
+[ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://scenes/paddle.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://ge4x40j0tsap" path="res://scenes/ball.tscn" id="3_jyhfs"]
+
+[sub_resource type="GDScript" id="GDScript_tbgi4"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+size = Vector2(6.25, 1079)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(1920, 7)
+
+[node name="pong" type="Node2D" unique_id=285585168]
+script = ExtResource("1_sugp2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=173542854]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+
+[node name="paddle" parent="." unique_id=867840305 instance=ExtResource("1_o5qli")]
+position = Vector2(40, 490)
+speed = 1000.0
+
+[node name="goalPosts" type="Area2D" parent="." unique_id=506549329]
+script = SubResource("GDScript_tbgi4")
+
+[node name="leftGoal" type="CollisionShape2D" parent="goalPosts" unique_id=1803207226]
+position = Vector2(2.875, 540.5)
+shape = SubResource("RectangleShape2D_tefeu")
+
+[node name="rightGoal" type="CollisionShape2D" parent="goalPosts" unique_id=448647058]
+position = Vector2(1917, 541)
+shape = SubResource("RectangleShape2D_tefeu")
+
+[node name="walls" type="StaticBody2D" parent="." unique_id=1201045151]
+
+[node name="topWall" type="CollisionShape2D" parent="walls" unique_id=639083173]
+position = Vector2(960, 3.5)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="bottomWall" type="CollisionShape2D" parent="walls" unique_id=1257088]
+position = Vector2(960, 1077)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="ball" parent="." unique_id=607571986 instance=ExtResource("3_jyhfs")]
+position = Vector2(971, 559)
