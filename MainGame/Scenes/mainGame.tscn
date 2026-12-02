@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cwh4w7o5fcp0o"]
+
+[ext_resource type="Texture2D" uid="uid://cmerjjp26cr7o" path="res://MainGame/Assets/Images/yakuponPart1.png" id="1_c88lk"]
+[ext_resource type="Script" uid="uid://c27ybreuoi242" path="res://MainGame/Scripts/mainCamera.gd" id="2_c88lk"]
+[ext_resource type="Script" uid="uid://cifk6wjqrb2mb" path="res://MainGame/Scripts/screenInteractManager.gd" id="3_4bhc6"]
+[ext_resource type="Script" uid="uid://cfs7gs3ndski7" path="res://MainGame/Scenes/bellInteractManager.gd" id="4_xuvwu"]
+
+[node name="MainScene" type="Node2D" unique_id=534632230]
+
+[node name="backgroundLayer" type="Node2D" parent="." unique_id=2129683857]
+metadata/_edit_lock_ = true
+
+[node name="background" type="Sprite2D" parent="backgroundLayer" unique_id=284200086]
+position = Vector2(960, 453)
+texture = ExtResource("1_c88lk")
+metadata/_edit_lock_ = true
+
+[node name="backgroundLeft" type="Sprite2D" parent="backgroundLayer" unique_id=1332575690]
+position = Vector2(-3136, 453)
+texture = ExtResource("1_c88lk")
+metadata/_edit_lock_ = true
+
+[node name="backgroundRight" type="Sprite2D" parent="backgroundLayer" unique_id=1757035185]
+position = Vector2(5056, 453)
+texture = ExtResource("1_c88lk")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1258856013]
+position = Vector2(960, 540)
+script = ExtResource("2_c88lk")
+
+[node name="screen" type="Area2D" parent="." unique_id=882185934]
+script = ExtResource("3_4bhc6")
+targetScene = "uid://bgenlv6h6yfkm"
+
+[node name="clickableScreen" type="CollisionPolygon2D" parent="screen" unique_id=1911162633]
+polygon = PackedVector2Array(719, 295, 822, 288, 1070, 289, 1202, 292, 1228, 415, 1230, 558, 1210, 670, 1054, 693, 868, 692, 712, 670, 695, 547, 695, 426)
+
+[node name="bell" type="Area2D" parent="." unique_id=423623611]
+script = ExtResource("4_xuvwu")
+
+[node name="clickableScreen" type="CollisionPolygon2D" parent="bell" unique_id=205564834]
+position = Vector2(1013, 270)
+polygon = PackedVector2Array(918, 457, 956, 443, 952, 423, 968, 413, 981, 413, 992, 424, 987, 441, 1008, 443, 1026, 462, 1041, 488, 1044, 525, 1028, 543, 994, 551, 953, 552, 919, 539, 899, 524, 898, 497)
