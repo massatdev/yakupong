@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://bqvsn7jwil7wl"]
+
+[ext_resource type="Texture2D" uid="uid://b8l3ooe10ql5t" path="res://icon.svg" id="1_ia5sf"]
+[ext_resource type="Script" uid="uid://0j4g1s1rcoh6" path="res://BankApp/Scripts/exitButtonScript.gd" id="2_4j8ny"]
+
+[node name="bankInterface" type="Control" unique_id=848771438]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2101742597]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.018346768, 0.3162588, 0.76136124, 0.8117647)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1961392594]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1072540843]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=841880392]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Exit" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1496346337]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("1_ia5sf")
+stretch_mode = 4
+script = ExtResource("2_4j8ny")
+targetScene = "uid://bgenlv6h6yfkm"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=835657852]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=83276024]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=146982120]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=256824425]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+color = Color(0.28118682, 0.28118688, 0.28118682, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect" unique_id=1232534411]
+layout_mode = 0
+offset_right = 798.0
+offset_bottom = 47.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="CreditsText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer" unique_id=1867103915]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Credits"
+fit_content = true
+vertical_alignment = 1
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=1889210231]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1200829849]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=1342607579]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer" unique_id=1554319484]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect" unique_id=304374573]
+layout_mode = 0
+offset_right = 798.0
+offset_bottom = 47.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DebtText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2" unique_id=1216883355]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Debt"
+fit_content = true
+vertical_alignment = 1
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer" unique_id=1436168224]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=72415174]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=155226274]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="SubmitQuota" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer3/MarginContainer" unique_id=1573445426]
+layout_mode = 2
+texture_normal = ExtResource("1_ia5sf")

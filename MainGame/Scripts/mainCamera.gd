@@ -22,7 +22,7 @@ var panTween: Tween
 func _ready():
 	baseZoom = zoom.x
 	targetPos = position
-
+	
 func _input(event):
 	# Hold zoom
 	if event.is_action_pressed("zoomHold"):

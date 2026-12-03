@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 sceneManager="*uid://btplyae2ii4wh"
+gameState="*uid://b5ardxqkvejy8"
+settings="*uid://bpaopvnm7uacm"
 
 [display]
 

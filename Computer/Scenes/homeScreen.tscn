@@ -63,6 +63,7 @@ texture_normal = ExtResource("1_sso1m")
 texture_pressed = ExtResource("1_sso1m")
 texture_hover = ExtResource("1_sso1m")
 script = ExtResource("3_jj5ry")
+targetScene = "uid://bqvsn7jwil7wl"
 
 [node name="settings" type="TextureButton" parent="VBoxContainer/MarginContainer/GridContainer" unique_id=366246549]
 custom_minimum_size = Vector2(120, 120)

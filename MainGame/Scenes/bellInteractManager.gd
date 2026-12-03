@@ -5,6 +5,11 @@ func _ready():
 	mouse_entered.connect(onMouseEntered)
 	mouse_exited.connect(onMouseExited)
 	input_event.connect(onInputEvent)
+	
+	gameState.newRun()
+	print(RunState.hasSave())  # true
+	gameState.endRun()
+	print(RunState.hasSave())  # false
 
 func onMouseEntered():
 	print("Bell hover in")
