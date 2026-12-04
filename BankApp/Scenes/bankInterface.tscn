@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://b8l3ooe10ql5t" path="res://icon.svg" id="1_ia5sf"]
 [ext_resource type="Script" uid="uid://0j4g1s1rcoh6" path="res://BankApp/Scripts/exitButtonScript.gd" id="2_4j8ny"]
+[ext_resource type="Script" uid="uid://bbj2ms6d8pss4" path="res://BankApp/Scripts/bankCreditsTextManager.gd" id="3_av441"]
+[ext_resource type="Script" uid="uid://d4julywrgt0jf" path="res://BankApp/Scripts/bankDebtTextManager.gd" id="4_guvsr"]
+[ext_resource type="Script" uid="uid://doy8uw6b7glme" path="res://BankApp/Scripts/bankSubmitButtonScript.gd" id="5_p3ybs"]
 
 [node name="bankInterface" type="Control" unique_id=848771438]
 layout_mode = 3
@@ -72,13 +75,16 @@ color = Color(0.28118682, 0.28118688, 0.28118682, 1)
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect" unique_id=1232534411]
 layout_mode = 0
 offset_right = 798.0
-offset_bottom = 47.0
+offset_bottom = 318.0
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="CreditsText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer" unique_id=1867103915]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer" unique_id=1005934130]
+layout_mode = 2
+
+[node name="CreditsLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1780111366]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32
@@ -88,6 +94,19 @@ theme_override_font_sizes/mono_font_size = 32
 text = "Credits"
 fit_content = true
 vertical_alignment = 1
+
+[node name="CreditsText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1867103915]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "0 C"
+fit_content = true
+vertical_alignment = 1
+script = ExtResource("3_av441")
 
 [node name="ColorRect2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=1889210231]
 layout_mode = 2
@@ -113,13 +132,16 @@ color = Color(0.28235295, 0.28235295, 0.28235295, 1)
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect" unique_id=304374573]
 layout_mode = 0
 offset_right = 798.0
-offset_bottom = 47.0
+offset_bottom = 318.0
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="DebtText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2" unique_id=1216883355]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2" unique_id=351375586]
+layout_mode = 2
+
+[node name="DebtLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2/VBoxContainer" unique_id=459201984]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32
@@ -129,6 +151,19 @@ theme_override_font_sizes/mono_font_size = 32
 text = "Debt"
 fit_content = true
 vertical_alignment = 1
+
+[node name="DebtText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2/VBoxContainer" unique_id=1216883355]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "0 C"
+fit_content = true
+vertical_alignment = 1
+script = ExtResource("4_guvsr")
 
 [node name="ColorRect2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer" unique_id=1436168224]
 layout_mode = 2
@@ -152,3 +187,4 @@ theme_override_constants/margin_bottom = 32
 [node name="SubmitQuota" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer3/MarginContainer" unique_id=1573445426]
 layout_mode = 2
 texture_normal = ExtResource("1_ia5sf")
+script = ExtResource("5_p3ybs")

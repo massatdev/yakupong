@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://cwh4w7o5fcp0o"]
 
+[ext_resource type="Script" uid="uid://hw2ritdgbsy1" path="res://MainGame/Scenes/mainGameSceneManager.gd" id="1_2gnak"]
 [ext_resource type="Texture2D" uid="uid://cmerjjp26cr7o" path="res://MainGame/Assets/Images/yakuponPart1.png" id="1_c88lk"]
 [ext_resource type="Script" uid="uid://c27ybreuoi242" path="res://MainGame/Scripts/mainCamera.gd" id="2_c88lk"]
 [ext_resource type="Script" uid="uid://cifk6wjqrb2mb" path="res://MainGame/Scripts/screenInteractManager.gd" id="3_4bhc6"]
 [ext_resource type="Script" uid="uid://cfs7gs3ndski7" path="res://MainGame/Scenes/bellInteractManager.gd" id="4_xuvwu"]
 
 [node name="MainScene" type="Node2D" unique_id=534632230]
+script = ExtResource("1_2gnak")
 
 [node name="backgroundLayer" type="Node2D" parent="." unique_id=2129683857]
 metadata/_edit_lock_ = true

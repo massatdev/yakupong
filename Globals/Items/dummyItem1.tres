@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b8a8ao5jg28e7"]
+
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_sgip5"]
+
+[resource]
+script = ExtResource("1_sgip5")
+id = "0"
+displayName = "PopMie"
+price = 6
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

@@ -7,6 +7,8 @@ var currentDay: int = 1
 var daysUntilQuota: int = 3
 var consumables: Array[String] = []
 var permanentItems: Array[String] = []
+var quotaIndex: int = 0
+var activeEffects: Array[Dictionary] = []
 
 const savePath := "user://run.json"
 
@@ -18,6 +20,8 @@ func toDict() -> Dictionary:
 		"daysUntilQuota": daysUntilQuota,
 		"consumables": consumables,
 		"permanentItems": permanentItems,
+		"quotaIndex": quotaIndex,
+		"activeEffects": activeEffects,
 	}
 
 func save() -> void:
@@ -41,6 +45,8 @@ static func load() -> RunState:
 	run.daysUntilQuota = data.get("daysUntilQuota", 3)
 	run.consumables.assign(data.get("consumables", []))
 	run.permanentItems.assign(data.get("permanentItems", []))
+	run.quotaIndex = data.get("quotaIndex", 0)
+	run.activeEffects.assign(data.get("activeEffects", []))
 	return run
 
 static func hasSave() -> bool:
