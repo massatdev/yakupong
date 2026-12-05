@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c61nda0y3wc7w"]
+
+[ext_resource type="Script" uid="uid://cju8kaudi6hrb" path="res://MainGame/Scripts/walletScript.gd" id="1_kn6vj"]
+[ext_resource type="Texture2D" uid="uid://cfqmlwr7cosdp" path="res://MainGame/Assets/Images/wallet.png" id="1_yurx7"]
+
+[node name="Wallet" type="Node2D" unique_id=1239244489]
+script = ExtResource("1_kn6vj")
+
+[node name="Wallet" type="Sprite2D" parent="." unique_id=861453791]
+texture = ExtResource("1_yurx7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1303986646]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1279038700]
+polygon = PackedVector2Array(-51, -235, -105, -248, -164, -249, -174, -242, -251, -114, -334, 129, -335, 176, -325, 214, -314, 240, -296, 256, -277, 278, -232, 299, -164, 316, -100, 322, -60, 318, -32, 320, -12, 325, 9, 322, 99, 334, 145, 337, 182, 329, 212, 323, 245, 319, 272, 300, 292, 229, 297, 176, 291, 164, 291, 93, 287, 69, 282, 16, 275, -13, 267, -65, 257, -104, 243, -142, 235, -155, 239, -172, 234, -185, 221, -196, 91, -214, 80, -222, 68, -244, 81, -254, 81, -281, 69, -295, 55, -293, 52, -287, 47, -287, 48, -297, 43, -303, 46, -308, 30, -326, 21, -322, 6, -328, -6, -328, -19, -322, -28, -310, -28, -294, -25, -280, -17, -268, -13, -261, -20, -261, -25, -256, -29, -241, -33, -235)

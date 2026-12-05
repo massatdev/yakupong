@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://cwh4w7o5fcp0o"]
+
+[ext_resource type="Script" uid="uid://hw2ritdgbsy1" path="res://MainGame/Scripts/mainGameSceneManager.gd" id="1_2gnak"]
+[ext_resource type="Script" uid="uid://c27ybreuoi242" path="res://MainGame/Scripts/mainCamera.gd" id="2_c88lk"]
+[ext_resource type="Texture2D" uid="uid://b3t7ab525ufu6" path="res://MainGame/Assets/Images/yakuponMainAreaNoItem-1.png" id="2_sut4l"]
+[ext_resource type="Script" uid="uid://cifk6wjqrb2mb" path="res://MainGame/Scripts/screenInteractManager.gd" id="3_4bhc6"]
+[ext_resource type="Script" uid="uid://cfs7gs3ndski7" path="res://MainGame/Scripts/bellInteractManager.gd" id="4_xuvwu"]
+[ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="6_dql36"]
+[ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_ov1mn"]
+[ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="8_sut4l"]
+[ext_resource type="PackedScene" uid="uid://c8k4evr2u0y6b" path="res://MainGame/Scenes/mesinKopi.tscn" id="9_lobv4"]
+[ext_resource type="PackedScene" uid="uid://djo1ihet00ccb" path="res://MainGame/Scenes/omikuji.tscn" id="10_bfb77"]
+[ext_resource type="PackedScene" uid="uid://d3p0gkb6vatjo" path="res://MainGame/Scenes/manekineko.tscn" id="11_e00sl"]
+[ext_resource type="Script" uid="uid://h35jyiowvn23" path="res://MainGame/Scripts/inventoryConsumable.gd" id="12_p0f38"]
+[ext_resource type="PackedScene" uid="uid://c61nda0y3wc7w" path="res://MainGame/Scenes/wallet.tscn" id="13_0sind"]
+[ext_resource type="Script" uid="uid://ditlg8jg1and3" path="res://MainGame/Scripts/dialogueTextController.gd" id="13_7jl2u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ov1mn"]
+shader = ExtResource("6_dql36")
+shader_parameter/pixel_size = 2.0
+shader_parameter/lod_blur = 0.7
+shader_parameter/chroma_offset_px = 0.8
+shader_parameter/saturation = 0.78
+shader_parameter/contrast = 0.9
+shader_parameter/shadow_lift = 0.06
+shader_parameter/scanline_strength = 0.04
+shader_parameter/vignette_strength = 0.1
+shader_parameter/noise_strength = 0.025
+shader_parameter/noise_speed = 18.0
+shader_parameter/base_jitter_px = 0.08
+shader_parameter/base_jitter_speed = 12.0
+shader_parameter/glitchiness = 0.18
+shader_parameter/glitch_rate = 6.0
+shader_parameter/glitch_shift_px = 1.8
+shader_parameter/glitch_window_min = 0.03
+shader_parameter/glitch_window_max = 0.1
+shader_parameter/blue_band_start_y = 0.45
+shader_parameter/blue_band_speed = 0.06
+shader_parameter/blue_band_width = 0.035
+shader_parameter/blue_band_strength = 0.1
+shader_parameter/blue_band_glitch = 0.25
+shader_parameter/blue_band_distort_px = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sut4l"]
+shader = ExtResource("7_ov1mn")
+shader_parameter/innerRadius = 0.400000019
+shader_parameter/softness = 0.25000001117647996
+shader_parameter/vignetteColor = Color(0, 0, 0, 1)
+
+[node name="MainScene" type="Node2D" unique_id=534632230]
+script = ExtResource("1_2gnak")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1258856013]
+position = Vector2(960, 540)
+script = ExtResource("2_c88lk")
+
+[node name="backgroundLayer" type="Node2D" parent="." unique_id=2129683857]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="background" type="Sprite2D" parent="backgroundLayer" unique_id=284200086]
+position = Vector2(960, 453)
+texture = ExtResource("2_sut4l")
+
+[node name="backgroundLeft" type="Sprite2D" parent="backgroundLayer" unique_id=1332575690]
+position = Vector2(-3136, 453)
+texture = ExtResource("2_sut4l")
+
+[node name="backgroundRight" type="Sprite2D" parent="backgroundLayer" unique_id=1757035185]
+position = Vector2(5056, 453)
+texture = ExtResource("2_sut4l")
+
+[node name="screen" type="Area2D" parent="." unique_id=882185934]
+script = ExtResource("3_4bhc6")
+targetScene = "uid://bgenlv6h6yfkm"
+
+[node name="clickableScreen" type="CollisionPolygon2D" parent="screen" unique_id=1911162633]
+polygon = PackedVector2Array(724, 294, 822, 288, 1070, 289, 1199, 293, 1194, 674, 1054, 693, 868, 692, 728, 672)
+
+[node name="bell" type="Area2D" parent="." unique_id=423623611]
+script = ExtResource("4_xuvwu")
+
+[node name="clickableScreen" type="CollisionPolygon2D" parent="bell" unique_id=205564834]
+position = Vector2(1013, 270)
+polygon = PackedVector2Array(918, 457, 956, 443, 952, 423, 968, 413, 981, 413, 992, 424, 987, 441, 1008, 443, 1026, 462, 1041, 488, 1044, 525, 1028, 543, 994, 551, 953, 552, 919, 539, 899, 524, 898, 497)
+
+[node name="MesinKopi" parent="." unique_id=1054272762 instance=ExtResource("9_lobv4")]
+position = Vector2(1007, 472)
+scale = Vector2(2, 2)
+
+[node name="Omikuji" parent="." unique_id=759332894 instance=ExtResource("10_bfb77")]
+position = Vector2(1007, 472)
+
+[node name="Omikuji2" parent="." unique_id=1668316791 instance=ExtResource("10_bfb77")]
+position = Vector2(5105, 472)
+
+[node name="Manekineko" parent="." unique_id=906009797 instance=ExtResource("11_e00sl")]
+position = Vector2(692, 339)
+
+[node name="Manekineko2" parent="." unique_id=926838955 instance=ExtResource("11_e00sl")]
+position = Vector2(-3398, 339)
+
+[node name="InventoryConsumable" type="Node2D" parent="." unique_id=666551916]
+z_index = 1
+script = ExtResource("12_p0f38")
+
+[node name="Slot1" type="Marker2D" parent="InventoryConsumable" unique_id=1935803718]
+position = Vector2(-10, 810)
+
+[node name="Slot2" type="Marker2D" parent="InventoryConsumable" unique_id=330212690]
+position = Vector2(108, 790)
+
+[node name="Slot3" type="Marker2D" parent="InventoryConsumable" unique_id=2137435648]
+position = Vector2(-72, 899)
+
+[node name="Slot4" type="Marker2D" parent="InventoryConsumable" unique_id=1245997649]
+position = Vector2(72, 898)
+
+[node name="Slot5" type="Marker2D" parent="InventoryConsumable" unique_id=413898324]
+position = Vector2(205, 857)
+
+[node name="InventoryConsumable2" type="Node2D" parent="." unique_id=250459291]
+z_index = 1
+position = Vector2(4098, 0)
+script = ExtResource("12_p0f38")
+metadata/_edit_group_ = true
+
+[node name="Slot1" type="Marker2D" parent="InventoryConsumable2" unique_id=1910141079]
+position = Vector2(-10, 810)
+
+[node name="Slot2" type="Marker2D" parent="InventoryConsumable2" unique_id=1925784873]
+position = Vector2(108, 790)
+
+[node name="Slot3" type="Marker2D" parent="InventoryConsumable2" unique_id=1558578094]
+position = Vector2(-72, 899)
+
+[node name="Slot4" type="Marker2D" parent="InventoryConsumable2" unique_id=394421828]
+position = Vector2(72, 898)
+
+[node name="Slot5" type="Marker2D" parent="InventoryConsumable2" unique_id=2027843734]
+position = Vector2(205, 857)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=593228873]
+layer = 10
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=284573354]
+material = SubResource("ShaderMaterial_ov1mn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=1748456566]
+material = SubResource("ShaderMaterial_sut4l")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_sut4l")
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=558387384]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 256
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 256
+theme_override_constants/margin_bottom = 64
+metadata/_edit_lock_ = true
+
+[node name="DialogueText" type="RichTextLabel" parent="CanvasLayer/MarginContainer" unique_id=659231386]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("13_7jl2u")
+
+[node name="Wallet" parent="." unique_id=1239244489 instance=ExtResource("13_0sind")]
+position = Vector2(435.00003, 777)
+scale = Vector2(0.15, 0.15)
+
+[node name="Wallet2" parent="." unique_id=1919033902 instance=ExtResource("13_0sind")]
+position = Vector2(4532, 777)
+scale = Vector2(0.15, 0.15)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dj2tr11m3hst"]
 
-[ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://scenes/paddle.tscn" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="PackedScene" uid="uid://ge4x40j0tsap" path="res://scenes/ball.tscn" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://Pong/Scenes/paddle.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://Pong/Scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://ge4x40j0tsap" path="res://Pong/Scenes/ball.tscn" id="3_jyhfs"]
 
 [sub_resource type="GDScript" id="GDScript_tbgi4"]
 script/source = "extends Area2D

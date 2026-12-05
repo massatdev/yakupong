@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://bqvsn7jwil7wl"]
+
+[ext_resource type="Texture2D" uid="uid://c3cbytw2elfc0" path="res://BankApp/Assets/Images/closeButton.png" id="1_yd5wb"]
+[ext_resource type="Script" uid="uid://0j4g1s1rcoh6" path="res://BankApp/Scripts/exitButtonScript.gd" id="2_4j8ny"]
+[ext_resource type="Script" uid="uid://bbj2ms6d8pss4" path="res://BankApp/Scripts/bankCreditsTextManager.gd" id="3_av441"]
+[ext_resource type="Script" uid="uid://d4julywrgt0jf" path="res://BankApp/Scripts/bankDebtTextManager.gd" id="4_guvsr"]
+[ext_resource type="Texture2D" uid="uid://vm7cjk5o4bsu" path="res://BankApp/Assets/Images/submitButton.png" id="5_mknq5"]
+[ext_resource type="Script" uid="uid://doy8uw6b7glme" path="res://BankApp/Scripts/bankSubmitButtonScript.gd" id="5_p3ybs"]
+[ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="6_4dljx"]
+[ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_nkyxo"]
+[ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="8_yd5wb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oymy0"]
+shader = ExtResource("6_4dljx")
+shader_parameter/pixel_size = 2.0
+shader_parameter/lod_blur = 0.7
+shader_parameter/chroma_offset_px = 0.8
+shader_parameter/saturation = 0.78
+shader_parameter/contrast = 0.9
+shader_parameter/shadow_lift = 0.06
+shader_parameter/scanline_strength = 0.04
+shader_parameter/vignette_strength = 0.1
+shader_parameter/noise_strength = 0.025
+shader_parameter/noise_speed = 18.0
+shader_parameter/base_jitter_px = 0.08
+shader_parameter/base_jitter_speed = 12.0
+shader_parameter/glitchiness = 0.18
+shader_parameter/glitch_rate = 6.0
+shader_parameter/glitch_shift_px = 1.8
+shader_parameter/glitch_window_min = 0.03
+shader_parameter/glitch_window_max = 0.1
+shader_parameter/blue_band_start_y = 0.45
+shader_parameter/blue_band_speed = 0.06
+shader_parameter/blue_band_width = 0.035
+shader_parameter/blue_band_strength = 0.1
+shader_parameter/blue_band_glitch = 0.25
+shader_parameter/blue_band_distort_px = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mknq5"]
+shader = ExtResource("7_nkyxo")
+shader_parameter/innerRadius = 0.400000019
+shader_parameter/softness = 0.25000001117647996
+shader_parameter/vignetteColor = Color(0, 0, 0, 1)
+
+[node name="bankInterface" type="Control" unique_id=848771438]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2101742597]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.018346768, 0.3162588, 0.76136124, 0.8117647)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1961392594]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1072540843]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=841880392]
+layout_direction = 3
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Exit" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1496346337]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("1_yd5wb")
+texture_pressed = ExtResource("1_yd5wb")
+texture_hover = ExtResource("1_yd5wb")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_4j8ny")
+targetScene = "uid://bgenlv6h6yfkm"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=835657852]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=83276024]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=146982120]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=256824425]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+color = Color(0.11631688, 0.28629255, 0.48022085, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect" unique_id=1232534411]
+layout_mode = 0
+offset_right = 798.0
+offset_bottom = 318.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer" unique_id=1005934130]
+layout_mode = 2
+
+[node name="CreditsLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1780111366]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Credits"
+fit_content = true
+vertical_alignment = 1
+
+[node name="CreditsText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1867103915]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "0 C"
+fit_content = true
+vertical_alignment = 1
+script = ExtResource("3_av441")
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=1889210231]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1200829849]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=1342607579]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer" unique_id=1554319484]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+color = Color(0.11764706, 0.28627452, 0.47843137, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect" unique_id=304374573]
+layout_mode = 0
+offset_right = 798.0
+offset_bottom = 318.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2" unique_id=351375586]
+layout_mode = 2
+
+[node name="DebtLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2/VBoxContainer" unique_id=459201984]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Debt"
+fit_content = true
+vertical_alignment = 1
+
+[node name="DebtText" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer/ColorRect/MarginContainer2/VBoxContainer" unique_id=1216883355]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "0 C"
+fit_content = true
+vertical_alignment = 1
+script = ExtResource("4_guvsr")
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer2/VBoxContainer" unique_id=1436168224]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=72415174]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=155226274]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="SubmitQuota" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer3/MarginContainer" unique_id=1573445426]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture_normal = ExtResource("5_mknq5")
+texture_pressed = ExtResource("5_mknq5")
+texture_hover = ExtResource("5_mknq5")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("5_p3ybs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1047483537]
+layer = 10
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=1092512910]
+material = SubResource("ShaderMaterial_oymy0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=393780773]
+material = SubResource("ShaderMaterial_mknq5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_yd5wb")

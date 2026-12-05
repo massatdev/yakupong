@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dgxp55cmwimts"]
+
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_4u5xp"]
+[ext_resource type="Texture2D" uid="uid://b8l3ooe10ql5t" path="res://icon.svg" id="1_fg1q1"]
+
+[resource]
+script = ExtResource("1_4u5xp")
+id = "coffeeRefill"
+displayName = "Coffee Beans"
+price = 2
+icon = ExtResource("1_fg1q1")
+refillsItemId = "coffeeMachine"
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

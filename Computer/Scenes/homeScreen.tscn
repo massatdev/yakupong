@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://bgenlv6h6yfkm"]
+
+[ext_resource type="Texture2D" uid="uid://bsp6gliqgx8ct" path="res://Computer/Assets/Images/windowsUI.png" id="1_2arur"]
+[ext_resource type="Texture2D" uid="uid://cqe8m45vgnc87" path="res://Computer/Assets/Images/ponExe.png" id="1_p2x52"]
+[ext_resource type="Script" uid="uid://dklq5fjdrpxkr" path="res://Computer/Scripts/pongIcon.gd" id="2_jj5ry"]
+[ext_resource type="Texture2D" uid="uid://8j7a1wcrtmia" path="res://Computer/Assets/Images/yakuBank.png" id="3_8xth1"]
+[ext_resource type="Script" uid="uid://grwsbws4fufd" path="res://Computer/Scripts/bankIcon.gd" id="3_jj5ry"]
+[ext_resource type="Script" uid="uid://fwcaala8nwmx" path="res://Computer/Scripts/settingsIcon.gd" id="4_gmedl"]
+[ext_resource type="Texture2D" uid="uid://blealr2wixyn8" path="res://Computer/Assets/Images/settings.png" id="5_2arur"]
+[ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="5_oxlpo"]
+[ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="6_j066c"]
+[ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="7_j2abv"]
+[ext_resource type="Texture2D" uid="uid://btrdg2c4aww1x" path="res://Computer/Assets/Images/powerButton.png" id="8_ba30q"]
+[ext_resource type="Script" uid="uid://balvfiwksi0rb" path="res://Computer/Scripts/shutdownButton.gd" id="9_ba30q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tqlos"]
+shader = ExtResource("5_oxlpo")
+shader_parameter/pixel_size = 2.0
+shader_parameter/lod_blur = 0.7
+shader_parameter/chroma_offset_px = 0.8
+shader_parameter/saturation = 0.78
+shader_parameter/contrast = 0.9
+shader_parameter/shadow_lift = 0.06
+shader_parameter/scanline_strength = 0.04
+shader_parameter/vignette_strength = 0.1
+shader_parameter/noise_strength = 0.025
+shader_parameter/noise_speed = 18.0
+shader_parameter/base_jitter_px = 0.08
+shader_parameter/base_jitter_speed = 12.0
+shader_parameter/glitchiness = 0.18
+shader_parameter/glitch_rate = 6.0
+shader_parameter/glitch_shift_px = 1.8
+shader_parameter/glitch_window_min = 0.03
+shader_parameter/glitch_window_max = 0.1
+shader_parameter/blue_band_start_y = 0.45
+shader_parameter/blue_band_speed = 0.06
+shader_parameter/blue_band_width = 0.035
+shader_parameter/blue_band_strength = 0.1
+shader_parameter/blue_band_glitch = 0.25
+shader_parameter/blue_band_distort_px = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p2x52"]
+shader = ExtResource("6_j066c")
+shader_parameter/innerRadius = 0.400000019
+shader_parameter/softness = 0.25000001117647996
+shader_parameter/vignetteColor = Color(0, 0, 0, 1)
+
+[node name="homeScreen" type="Control" unique_id=680844115]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=327344131]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_2arur")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1604778327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=194987979]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 9.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer" unique_id=551933194]
+layout_mode = 2
+size_flags_stretch_ratio = 9.0
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+
+[node name="pong" type="TextureButton" parent="VBoxContainer/MarginContainer/GridContainer" unique_id=984628960]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+action_mode = 0
+texture_normal = ExtResource("1_p2x52")
+texture_pressed = ExtResource("1_p2x52")
+texture_hover = ExtResource("1_p2x52")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_jj5ry")
+targetScene = "uid://dj2tr11m3hst"
+
+[node name="bank" type="TextureButton" parent="VBoxContainer/MarginContainer/GridContainer" unique_id=399757402]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+action_mode = 0
+texture_normal = ExtResource("3_8xth1")
+texture_pressed = ExtResource("3_8xth1")
+texture_hover = ExtResource("3_8xth1")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_jj5ry")
+targetScene = "uid://bqvsn7jwil7wl"
+
+[node name="settings" type="TextureButton" parent="VBoxContainer/MarginContainer/GridContainer" unique_id=366246549]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+action_mode = 0
+texture_normal = ExtResource("5_2arur")
+texture_pressed = ExtResource("5_2arur")
+texture_hover = ExtResource("5_2arur")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_gmedl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2066392065]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/VBoxContainer" unique_id=140589722]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="shutdown" type="TextureButton" parent="VBoxContainer/VBoxContainer/ColorRect" unique_id=826921222]
+layout_mode = 0
+offset_right = 108.0
+offset_bottom = 108.0
+texture_normal = ExtResource("8_ba30q")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("9_ba30q")
+targetScene = "uid://cwh4w7o5fcp0o"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1604315561]
+layer = 10
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=330623660]
+material = SubResource("ShaderMaterial_tqlos")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=466546139]
+material = SubResource("ShaderMaterial_p2x52")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_j2abv")
