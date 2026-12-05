@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3p0gkb6vatjo"]
+
+[ext_resource type="Script" uid="uid://cuvwevxojdh8o" path="res://MainGame/Scripts/manekineko.gd" id="1_583pu"]
+[ext_resource type="Texture2D" uid="uid://bcarywxelfvah" path="res://MainGame/Assets/Images/manekineko.png" id="1_oxfar"]
+
+[node name="Manekineko" type="Node2D" unique_id=906009797]
+script = ExtResource("1_583pu")
+
+[node name="ManekinekoSprite" type="Sprite2D" parent="." unique_id=1802173338]
+position = Vector2(259, 114)
+texture = ExtResource("1_oxfar")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=942658827]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=288157339]
+polygon = PackedVector2Array(1697, 410, 1690, 417, 1688, 424, 1683, 432, 1683, 443, 1676, 487, 1670, 515, 1655, 555, 1651, 558, 1645, 585, 1645, 627, 1649, 642, 1657, 657, 1663, 664, 1661, 675, 1661, 692, 1662, 705, 1660, 710, 1653, 714, 1650, 720, 1651, 737, 1707, 784, 1837, 790, 1875, 776, 1905, 753, 1924, 740, 1929, 720, 1926, 700, 1906, 672, 1915, 657, 1915, 640, 1902, 621, 1880, 621, 1878, 617, 1883, 603, 1882, 592, 1875, 586, 1876, 582, 1881, 577, 1886, 545, 1886, 515, 1892, 464, 1881, 436, 1863, 425, 1839, 427, 1812, 437, 1767, 437, 1730, 415, 1712, 416, 1709, 419, 1705, 419)

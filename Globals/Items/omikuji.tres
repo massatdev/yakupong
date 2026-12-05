@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://v800g06dds7l"]
+
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_eefau"]
+
+[resource]
+script = ExtResource("1_eefau")
+id = "omikuji"
+displayName = "Omikuji"
+type = 1
+price = 10
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

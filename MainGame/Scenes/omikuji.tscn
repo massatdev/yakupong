@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://djo1ihet00ccb"]
+
+[ext_resource type="Script" uid="uid://4w13rpepbkf4" path="res://MainGame/Scripts/omikuji.gd" id="1_25ef2"]
+[ext_resource type="Texture2D" uid="uid://b5g3l8xcihp7y" path="res://MainGame/Assets/Images/omikuji.png" id="1_i66fa"]
+
+[node name="Omikuji" type="Node2D" unique_id=759332894]
+script = ExtResource("1_25ef2")
+
+[node name="OmikujiSprite" type="Sprite2D" parent="." unique_id=1220603343]
+texture = ExtResource("1_i66fa")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=469095921]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1018489825]
+polygon = PackedVector2Array(-752, 128, -739, 125, -681, 124, -667, 129, -655, 140, -648, 307, -652, 321, -693, 336, -726, 331, -758, 302, -758, 273, -761, 233, -759, 215, -758, 157, -761, 138)

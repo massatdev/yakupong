@@ -9,6 +9,8 @@ var consumables: Array[String] = []
 var permanentItems: Array[String] = []
 var quotaIndex: int = 0
 var activeEffects: Array[Dictionary] = []
+var stress: int = 0
+var itemStates: Dictionary = {}  # id -> state, contoh: {"coffeeMachine": 2}
 
 const savePath := "user://run.json"
 
@@ -22,6 +24,8 @@ func toDict() -> Dictionary:
 		"permanentItems": permanentItems,
 		"quotaIndex": quotaIndex,
 		"activeEffects": activeEffects,
+		"stress": stress,
+		"itemStates": itemStates,
 	}
 
 func save() -> void:
@@ -47,6 +51,8 @@ static func load() -> RunState:
 	run.permanentItems.assign(data.get("permanentItems", []))
 	run.quotaIndex = data.get("quotaIndex", 0)
 	run.activeEffects.assign(data.get("activeEffects", []))
+	run.stress = int(data.get("stress", 0))
+	run.itemStates = data.get("itemStates", {})
 	return run
 
 static func hasSave() -> bool:

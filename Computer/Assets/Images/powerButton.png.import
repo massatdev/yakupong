@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ci4fba687qjur"
-path="res://.godot/imported/Yakupon.png-7c8bebd65719d522205c65aadcda0159.ctex"
+uid="uid://btrdg2c4aww1x"
+path="res://.godot/imported/powerButton.png-2848dd63e3f0e745da03ef536cde5180.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://MainGame/Assets/Images/Yakupon.png"
-dest_files=["res://.godot/imported/Yakupon.png-7c8bebd65719d522205c65aadcda0159.ctex"]
+source_file="res://Computer/Assets/Images/powerButton.png"
+dest_files=["res://.godot/imported/powerButton.png-2848dd63e3f0e745da03ef536cde5180.ctex"]
 
 [params]
 

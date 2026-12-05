@@ -7,5 +7,4 @@ func _ready() -> void:
 func refresh() -> void:
 	if gameState.run == null:
 		return
-	text = str(gameState.run.credits)
-	append_text(" C")
+	text = str(gameState.run.credits) + " C"

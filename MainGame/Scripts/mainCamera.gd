@@ -1,7 +1,12 @@
 extends Camera2D
 
-# var camPositionDict = {"LEFT": 0, "CENTER": 1, "RIGHT": 2} : for reference
-@onready var camPosition = 1
+
+
+# urutan: 0 = LEFT, 1 = CENTER, 2 = RIGHT, 3 = BACK
+var stops := [-120.0, 960.0, 2040.0, 3008.0]
+@export var cycle := 4096.0
+
+var camPosition := 1
 
 @export var zoomMax := 1.8
 @export var panDistance := 1080.0
@@ -10,8 +15,11 @@ extends Camera2D
 @export var holdZoomInTime := 0.2
 @export var holdZoomOutTime := 0.25
 
-@export var cursorMaxOffset := Vector2(200, 120) # batas geser kamera (x, y)
-@export var cursorSmoothSpeed := 8.0             # makin besar makin responsif
+@export var cursorMaxOffset := Vector2(200, 120)
+@export var cursorSmoothSpeed := 8.0
+
+# posisi x kamera di LEFT dan BACK (ujung-ujung putaran asli)
+@export var leftX := -120.0
 
 var targetPos := Vector2.ZERO
 var baseZoom := 1.0
@@ -19,29 +27,24 @@ var baseZoom := 1.0
 var zoomTween: Tween
 var panTween: Tween
 
+const positionCount := 4
+
 func _ready():
 	baseZoom = zoom.x
 	targetPos = position
-	
+
 func _input(event):
-	# Hold zoom
 	if event.is_action_pressed("zoomHold"):
 		tweenZoomTo(zoomMax, holdZoomInTime)
 	elif event.is_action_released("zoomHold"):
 		tweenZoomTo(baseZoom, holdZoomOutTime)
 
 func _process(delta):
-	# Pan antar posisi (LEFT / CENTER / RIGHT)
-	if Input.is_action_just_pressed("camMoveLeft") and camPosition > 0:
-		targetPos.x -= panDistance
-		camPosition -= 1
-		tweenPan()
-	if Input.is_action_just_pressed("camMoveRight") and camPosition < 2:
-		targetPos.x += panDistance
-		camPosition += 1
-		tweenPan()
+	if Input.is_action_just_pressed("camMoveLeft"):
+		pan(-1)
+	if Input.is_action_just_pressed("camMoveRight"):
+		pan(1)
 
-	# Geser kamera ngikutin kursor
 	var viewportSize = get_viewport_rect().size
 	var mousePos = get_viewport().get_mouse_position()
 	var fromCenter = (mousePos - viewportSize / 2.0) / (viewportSize / 2.0)
@@ -49,6 +52,21 @@ func _process(delta):
 
 	var targetOffset = fromCenter * cursorMaxOffset
 	offset = offset.lerp(targetOffset, 1.0 - exp(-cursorSmoothSpeed * delta))
+
+func pan(direction: int) -> void:
+	if panTween:
+		panTween.kill()
+
+	var newPos := wrapi(camPosition + direction, 0, stops.size())
+	var wrapped := (direction > 0 and newPos < camPosition) or (direction < 0 and newPos > camPosition)
+
+	if wrapped:
+		# teleport ke kembaran posisi sekarang, lalu tween ke posisi asli tujuan
+		position.x = stops[camPosition] - direction * cycle
+
+	camPosition = newPos
+	targetPos.x = stops[newPos]
+	tweenPan()
 
 func tweenZoomTo(value: float, duration: float):
 	if zoomTween:

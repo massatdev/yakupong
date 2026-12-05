@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmerjjp26cr7o"
-path="res://.godot/imported/yakuponPart1.png-b53426205fa083bc06b0514a4048854c.ctex"
+uid="uid://bcarywxelfvah"
+path="res://.godot/imported/manekineko.png-9ada83ffdaa0eb1e6ecd85adb5afb3ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://MainGame/Assets/Images/yakuponPart1.png"
-dest_files=["res://.godot/imported/yakuponPart1.png-b53426205fa083bc06b0514a4048854c.ctex"]
+source_file="res://MainGame/Assets/Images/manekineko.png"
+dest_files=["res://.godot/imported/manekineko.png-9ada83ffdaa0eb1e6ecd85adb5afb3ab.ctex"]
 
 [params]
 
