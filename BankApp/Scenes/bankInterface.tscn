@@ -3,10 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://c3cbytw2elfc0" path="res://BankApp/Assets/Images/closeButton.png" id="1_yd5wb"]
 [ext_resource type="Script" uid="uid://0j4g1s1rcoh6" path="res://BankApp/Scripts/exitButtonScript.gd" id="2_4j8ny"]
 [ext_resource type="Script" uid="uid://bbj2ms6d8pss4" path="res://BankApp/Scripts/bankCreditsTextManager.gd" id="3_av441"]
+[ext_resource type="Script" uid="uid://fgi7iswoarn" path="res://Globals/Scripts/hoverEffect.gd" id="3_ibm1d"]
 [ext_resource type="Script" uid="uid://d4julywrgt0jf" path="res://BankApp/Scripts/bankDebtTextManager.gd" id="4_guvsr"]
 [ext_resource type="Texture2D" uid="uid://vm7cjk5o4bsu" path="res://BankApp/Assets/Images/submitButton.png" id="5_mknq5"]
 [ext_resource type="Script" uid="uid://doy8uw6b7glme" path="res://BankApp/Scripts/bankSubmitButtonScript.gd" id="5_p3ybs"]
 [ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="6_4dljx"]
+[ext_resource type="Script" uid="uid://ditlg8jg1and3" path="res://MainGame/Scripts/dialogueTextController.gd" id="7_mknq5"]
 [ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_nkyxo"]
 [ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="8_yd5wb"]
 
@@ -87,6 +89,9 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_4j8ny")
 targetScene = "uid://bgenlv6h6yfkm"
+
+[node name="hoverEffect" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/Exit" unique_id=1028996366]
+script = ExtResource("3_ibm1d")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=835657852]
 layout_mode = 2
@@ -232,6 +237,39 @@ texture_hover = ExtResource("5_mknq5")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("5_p3ybs")
+
+[node name="hoverEffect" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer3/MarginContainer/SubmitQuota" unique_id=1142642168]
+script = ExtResource("3_ibm1d")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=790497952]
+layer = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueLayer" unique_id=1149650606]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -196.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 256
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 256
+theme_override_constants/margin_bottom = 64
+metadata/_edit_lock_ = true
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueLayer/MarginContainer" unique_id=1316955039]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_mknq5")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1047483537]
 layer = 10

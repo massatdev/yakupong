@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ch8wf5vrt2r07" path="res://MainGame/Assets/Images/Coffee Machine/yakuponMainAreaKopiEmpty.png" id="2_p3uww"]
 [ext_resource type="Texture2D" uid="uid://dtygf0bd6mjeg" path="res://MainGame/Assets/Images/Coffee Machine/yakuponMainAreaKopiHalf.png" id="3_mu3a1"]
 [ext_resource type="Texture2D" uid="uid://lys186vxyvl3" path="res://MainGame/Assets/Images/Coffee Machine/yakuponMainAreaKopiFull.png" id="4_ydp0k"]
+[ext_resource type="Script" uid="uid://fgi7iswoarn" path="res://Globals/Scripts/hoverEffect.gd" id="5_ydp0k"]
 
 [node name="MesinKopi" type="Node2D" unique_id=1054272762]
 script = ExtResource("1_hdpup")
@@ -19,3 +20,7 @@ texture = ExtResource("2_p3uww")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2056766307]
 polygon = PackedVector2Array(184, -46, 182, -21, 185, 17, 182, 63, 182, 104, 181, 127, 221, 148, 242, 159, 268, 167, 270, 170, 288, 173, 301, 172, 309, 170, 324, 169, 333, 165, 343, 152, 343, 123, 352, 107, 356, 97, 355, 68, 344, 51, 336, 44, 326, 41, 321, 42, 319, 33, 321, 30, 359, 32, 361, 23, 358, 15, 338, 18, 337, -45, 314, -54, 282, -60, 259, -59, 213, -50)
+
+[node name="hoverEffect" type="Node" parent="Area2D" unique_id=774859403 node_paths=PackedStringArray("visual")]
+script = ExtResource("5_ydp0k")
+visual = NodePath("../../MesinKopiSprite")

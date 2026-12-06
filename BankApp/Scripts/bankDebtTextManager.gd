@@ -7,4 +7,5 @@ func _ready() -> void:
 func refresh() -> void:
 	if gameState.run == null:
 		return
-	text = str(gameState.getQuotaTarget()) + " C"
+	var debt := 0 if gameState.run.quotaPaid else gameState.getQuotaTarget()
+	text = str(debt) + " C"

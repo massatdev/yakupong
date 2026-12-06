@@ -9,4 +9,4 @@ func onAreaInput(_viewport: Node, event: InputEvent, _shapeIdx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if gameState.run == null:
 			return
-		gameState.say("Hmmm..... %d coins." % gameState.run.coins)
+		gameState.say("Hmmm..... %s." % gameState.formatYen(gameState.run.coins))

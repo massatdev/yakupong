@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://v800g06dds7l"]
 
+[ext_resource type="Texture2D" uid="uid://e6c27s1q3nlg" path="res://MainGame/Assets/Images/Items/omikujiCrop.png" id="1_6h45o"]
 [ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_eefau"]
 
 [resource]
@@ -8,4 +9,5 @@ id = "omikuji"
 displayName = "Omikuji"
 type = 1
 price = 10
+icon = ExtResource("1_6h45o")
 metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

@@ -3,6 +3,8 @@ extends Node
 var run: RunState
 signal runChanged
 signal dialogueRequested(text: String)
+signal shopToggled
+signal dialogueFinished
 
 const quotaTargets: Array[int] = [100, 400, 1000, 3000, 8000]
 const daysPerQuota: int = 3
@@ -10,11 +12,17 @@ const coinsPay: int = 5
 const maxStress: int = 10
 const coffeeStressReduction: int = 3
 const maxConsumables: int = 5
+const manekinekoMultiplier: int = 20
+const shopSize: int = 5
+const yenPerCoin: int = 100
+
+enum SubmitResult { OK, NOT_ENOUGH, ALREADY_PAID }
 
 func newRun() -> void:
 	run = RunState.new()
 	run.credits = 10
 	run.save()
+	rollShopStock()
 	notifyChanged()
 
 func continueRun() -> bool:
@@ -42,24 +50,43 @@ func getQuotaTarget() -> int:
 	return quotaTargets[i]
 
 func endDay() -> void:
+	if run == null:
+		return
 	run.currentDay += 1
 	run.daysUntilQuota -= 1
 	tickEffects()
 	changeStress(1)
+
 	if run.daysUntilQuota <= 0:
-		if not payQuota():
+		if not resolveQuota():
 			endRun()
 			# pindah ke scene game over
 			return
+
+	rollShopStock()
 	saveRun()
 	notifyChanged()
 
-func payQuota() -> bool:
-	var target := getQuotaTarget()
-	if run.credits < target:
+func submitQuota() -> SubmitResult:
+	if run == null:
+		return SubmitResult.NOT_ENOUGH
+	if run.quotaPaid:
+		return SubmitResult.ALREADY_PAID
+	var debt := getQuotaTarget()   # samain dengan angka yang kedisplay
+	if run.credits < debt:
+		return SubmitResult.NOT_ENOUGH
+	run.credits -= debt
+	run.quotaPaid = true
+	saveRun()
+	notifyChanged()
+	return SubmitResult.OK
+
+func resolveQuota() -> bool:
+	if not run.quotaPaid:
 		return false
+	run.coins += calculatePay(run.credits)   # hitung dulu, sebelum credits diwipe
 	run.credits = 0
-	run.coins += calculatePay(target)
+	run.quotaPaid = false
 	run.quotaIndex += 1
 	run.daysUntilQuota = daysPerQuota
 	return true
@@ -71,6 +98,8 @@ func calculatePay(target: int) -> int:
 func buyItem(id: String) -> bool:
 	var item := itemDB.getItem(id)
 	if item == null:
+		return false
+	if not run.shopStock.has(id):
 		return false
 	if run.coins < item.price:
 		return false
@@ -84,6 +113,8 @@ func buyItem(id: String) -> bool:
 		run.permanentItems.append(id)
 		if item.maxCharges > 0:
 			run.itemStates[id] = item.maxCharges
+
+	run.shopStock.erase(id)
 
 	saveRun()
 	notifyChanged()
@@ -141,3 +172,49 @@ func useCoffeeMachine(id: String) -> bool:
 
 func say(text: String) -> void:
 	dialogueRequested.emit(text)
+
+func sayAndWait(text: String) -> void:
+	dialogueRequested.emit(text)
+	await dialogueFinished
+
+func hasItem(id: String) -> bool:
+	return run != null and run.permanentItems.has(id)
+
+func getCreditMultiplier() -> int:
+	if hasItem("manekineko"):
+		return manekinekoMultiplier
+	return 1
+
+func addCreditsFromPong(baseAmount: int) -> int:
+	var gained := baseAmount * getCreditMultiplier()
+	run.credits += gained
+	saveRun()
+	notifyChanged()
+	return gained
+
+func shouldForceSpecialEnemy() -> bool:
+	return hasItem("omikuji")
+
+func rollShopStock() -> void:
+	var ids: Array = []
+	for id in itemDB.items.keys():
+		var item: ItemData = itemDB.items[id]
+		if item.type == ItemData.ItemType.PERMANENT and run.permanentItems.has(id):
+			continue
+		ids.append(id)
+	ids.shuffle()
+	run.shopStock.assign(ids.slice(0, shopSize))
+
+func formatYen(coins: int) -> String:
+	return "¥%s" % formatThousands(coins * yenPerCoin)
+
+func formatThousands(value: int) -> String:
+	var s := str(value)
+	var result := ""
+	var count := 0
+	for i in range(s.length() - 1, -1, -1):
+		result = s[i] + result
+		count += 1
+		if count % 3 == 0 and i > 0:
+			result = "," + result
+	return result

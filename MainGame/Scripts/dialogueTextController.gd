@@ -17,8 +17,10 @@ func showText(newText: String) -> void:
 
 	if tween:
 		tween.kill()
+		gameState.dialogueFinished.emit()
 	tween = create_tween()
 	var typeTime := newText.length() / charsPerSecond
 	tween.tween_property(self, "visible_ratio", 1.0, typeTime)
 	tween.tween_interval(showDuration)
 	tween.tween_property(self, "modulate:a", 0.0, fadeDuration)
+	tween.finished.connect(func(): gameState.dialogueFinished.emit())

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b3mxxbfu0efei"]
+
+[ext_resource type="Texture2D" uid="uid://br5he347cukbj" path="res://MainGame/Assets/Images/Items/loan.png" id="1_5cskw"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_ltqrc"]
+
+[resource]
+script = ExtResource("1_ltqrc")
+id = "loan"
+displayName = "Loan"
+price = 5
+icon = ExtResource("1_5cskw")
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

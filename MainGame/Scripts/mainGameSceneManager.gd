@@ -6,17 +6,10 @@ func _ready() -> void:
 			gameState.newRun()
 		
 	gameState.run.permanentItems = ["coffeeMachine", "omikuji", "manekineko"]
-	gameState.run.consumables = ["coffeeRefill", "coffeeRefill", "coffeeRefill"]
-	gameState.run.itemStates["coffeeMachine"] = 0
+	gameState.run.coins = 5
+	gameState.run.credits = 120
 	gameState.notifyChanged()
-	gameState.run.coins = 100
-	gameState.run.consumables = ["coffeeRefill", "coffeeRefill", "coffeeRefill", "coffeeRefill", "coffeeRefill"]
-	print(gameState.buyItem("coffeeRefill"))   # false (penuh)
-	print(gameState.run.coins)                 # 100, nggak berkurang
-	gameState.run.consumables.pop_back()
-	print(gameState.buyItem("coffeeRefill"))   # true
-	print(gameState.run.permanentItems)
-
+	
 func _input(event) -> void:
 	if Input.is_action_just_pressed("devNuke"):
 		gameState.endRun()
