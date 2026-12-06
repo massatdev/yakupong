@@ -9,6 +9,7 @@ signal dialogueFinished
 signal gameOverTriggered
 signal dialogueHideRequested
 signal inputLockChanged(locked: bool)
+signal endingTriggered
 
 const quotaTargets: Array[int] = [100, 400, 1000, 3000, 8000]
 const daysPerQuota: int = 3
@@ -22,6 +23,8 @@ const yenPerCoin: int = 100
 var lastRunSummary: Dictionary = {}
 var inputLocked := false
 
+var endingKeyTaken := false   # in-memory, hidup selama game jalan
+var runFinished := false
 
 enum SubmitResult { OK, NOT_ENOUGH, ALREADY_PAID }
 
@@ -29,6 +32,8 @@ func newRun() -> void:
 	run = RunState.new()
 	run.credits = 10
 	inputLocked = false
+	runFinished = false
+	endingKeyTaken = false
 	run.pongPlayed = false
 	run.save()
 	rollShopStock()
@@ -37,12 +42,28 @@ func newRun() -> void:
 func continueRun() -> bool:
 	run = RunState.load()
 	inputLocked = false
+	runFinished = false
+	endingKeyTaken = false
 	notifyChanged()
 	return run != null
 
 func saveRun() -> void:
-	if run:
+	if run and not runFinished:   # ganti kondisi lama
 		run.save()
+
+func isEndingUnlocked() -> bool:
+	return run != null and run.quotaIndex >= quotaTargets.size()
+
+func triggerEnding() -> void:
+	runFinished = true
+	lastRunSummary = {
+		"day": run.currentDay - 1,
+		"quota": quotaTargets.size(),   # bukan quotaIndex + 1, karena di sini quotaIndex sudah 5
+		"ending": true,
+	}
+	setInputLocked(true)
+	RunState.deleteSave()
+	endingTriggered.emit()
 
 func endRun() -> void:
 	RunState.deleteSave()

@@ -66,6 +66,7 @@ shader_parameter/vignetteColor = Color(0, 0, 0, 1)
 [node name="pong" type="Node2D" unique_id=285585168]
 script = ExtResource("1_a5jqo")
 menuScenePath = "uid://dui12cv2yxkog"
+bgmName = "inGamePong"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=173542854]
 offset_right = 1920.0

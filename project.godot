@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="yakuPong"
-run/main_scene="uid://cwh4w7o5fcp0o"
+run/main_scene="uid://chtgl083j5kra"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

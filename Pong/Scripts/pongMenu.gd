@@ -8,12 +8,16 @@ extends Control
 
 var baseLabels: Dictionary = {}
 
+@export var bgmName := ""
+
 func _ready() -> void:
 	setupMenuButton(playButton)
 	setupMenuButton(quitButton)
 	
 	playButton.pressed.connect(onPlayPressed)
 	quitButton.pressed.connect(onQuitPressed)
+	
+	audio.playMusic(bgmName)
 
 func setupMenuButton(btn: Button) -> void:
 	baseLabels[btn] = btn.text
@@ -30,10 +34,11 @@ func onButtonUnfocused(btn: Button) -> void:
 	btn.text = baseLabels[btn]
 
 func onPlayPressed() -> void:
-	if pongScenePath.is_empty():
+	if gameScenePath.is_empty():
 		push_error("Game scene path is not assigned on MainMenu!")
 		return
-	get_tree().change_scene_to_file(pongScenePath)
+	get_tree().change_scene_to_file(gameScenePath)
 
 func onQuitPressed() -> void:
+	audio.stopMusic()
 	get_tree().change_scene_to_file(exitScene)

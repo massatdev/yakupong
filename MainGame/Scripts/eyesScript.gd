@@ -10,6 +10,10 @@ func _ready() -> void:
 func onInputEvent(_viewport, event, _shapeIdx) -> void:
 	if gameState.inputLocked or not event.is_action_pressed("click"):
 		return
+	if gameState.isEndingUnlocked():
+		gameState.say("It tells me I'm no longer welcome to sleep here")
+		return
+	
 	gameState.setInputLocked(true)
 	
 	dayVideo.modulate.a = 0.0

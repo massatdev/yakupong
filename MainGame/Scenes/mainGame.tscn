@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cujt13u1yt6sm" path="res://Globals/Scripts/areaHoverEffect.gd" id="5_gpnmr"]
 [ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="6_dql36"]
 [ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_ov1mn"]
+[ext_resource type="PackedScene" uid="uid://dqo4haxor5ucu" path="res://MainGame/Scenes/key.tscn" id="8_8jfgc"]
 [ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="8_sut4l"]
 [ext_resource type="PackedScene" uid="uid://c8k4evr2u0y6b" path="res://MainGame/Scenes/mesinKopi.tscn" id="9_lobv4"]
 [ext_resource type="PackedScene" uid="uid://djo1ihet00ccb" path="res://MainGame/Scenes/omikuji.tscn" id="10_bfb77"]
@@ -16,11 +17,13 @@
 [ext_resource type="Script" uid="uid://h35jyiowvn23" path="res://MainGame/Scripts/inventoryConsumable.gd" id="12_p0f38"]
 [ext_resource type="PackedScene" uid="uid://c61nda0y3wc7w" path="res://MainGame/Scenes/wallet.tscn" id="13_0sind"]
 [ext_resource type="Script" uid="uid://ditlg8jg1and3" path="res://MainGame/Scripts/dialogueTextController.gd" id="13_7jl2u"]
+[ext_resource type="Script" uid="uid://bev23x4w1vgkq" path="res://MainGame/Scripts/doorController.gd" id="14_mx8l7"]
 [ext_resource type="Script" uid="uid://4vmko6r701p0" path="res://MainGame/Scripts/shopLayer.gd" id="15_di1eq"]
 [ext_resource type="PackedScene" uid="uid://cxpvg1f1vtpso" path="res://MainGame/Scenes/shopButton.tscn" id="16_cu3gy"]
 [ext_resource type="VideoStream" uid="uid://b526ur2s2kwyv" path="res://MainGame/Assets/Anim/gameOverVid.ogv" id="19_dhadk"]
 [ext_resource type="VideoStream" uid="uid://oe5k34qytnw2" path="res://MainGame/Assets/Anim/dayChange.ogv" id="20_f081r"]
 [ext_resource type="Script" uid="uid://b4qdl0kggt3a0" path="res://MainGame/Scripts/inputBlockerControl.gd" id="21_3xgbf"]
+[ext_resource type="VideoStream" uid="uid://2bbhfg8wem0b" path="res://MainGame/Assets/Anim/yakuponEnding.ogv" id="23_o00gv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ov1mn"]
 shader = ExtResource("6_dql36")
@@ -56,6 +59,7 @@ shader_parameter/vignetteColor = Color(0, 0, 0, 1)
 
 [node name="MainScene" type="Node2D" unique_id=534632230]
 script = ExtResource("1_2gnak")
+endingNextScene = "uid://bhjaq1cc60t42"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1258856013]
 position = Vector2(960, 540)
@@ -172,6 +176,16 @@ scale = Vector2(0.15, 0.15)
 position = Vector2(4532, 777)
 scale = Vector2(0.15, 0.15)
 
+[node name="Key" parent="." unique_id=2096768064 instance=ExtResource("8_8jfgc")]
+position = Vector2(1781, 830)
+scale = Vector2(0.4, 0.4)
+
+[node name="Door" type="Area2D" parent="." unique_id=1601912163]
+script = ExtResource("14_mx8l7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Door" unique_id=954389611]
+polygon = PackedVector2Array(2751, -103, 2915, -117, 3101, -115, 3265, -101, 3269, 1101, 3175, 1117, 2845, 1116, 2748, 1102)
+
 [node name="ShopLayer" type="CanvasLayer" parent="." unique_id=130911432]
 layer = 5
 script = ExtResource("15_di1eq")
@@ -184,6 +198,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="PanelContainer" parent="ShopLayer" unique_id=1852916267]
 custom_minimum_size = Vector2(300, 500)
@@ -196,6 +211,7 @@ offset_right = 150.0
 offset_bottom = 700.0
 grow_horizontal = 2
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="ShopLayer/Panel" unique_id=505514422]
 layout_mode = 2
@@ -285,6 +301,13 @@ stream = ExtResource("20_f081r")
 autoplay = true
 expand = true
 
+[node name="Ending" type="VideoStreamPlayer" parent="AnimPlayer" unique_id=1016243324]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+stream = ExtResource("23_o00gv")
+expand = true
+
 [node name="InputBlocker" type="CanvasLayer" parent="." unique_id=157622803]
 layer = 50
 script = ExtResource("21_3xgbf")
@@ -297,3 +320,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_lock_ = true

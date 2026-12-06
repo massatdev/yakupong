@@ -29,6 +29,8 @@ var playerHealth: int = 300
 var enemyHealth: int = 300
 var scoreModifier: int = 1
 
+@export var bgmName := ""
+
 func _ready() -> void:
 	goalPosts.body_entered.connect(onGoalPostsBodyEntered)
 	sessionMgr.draftStarted.connect(onDraftStarted)
@@ -37,6 +39,8 @@ func _ready() -> void:
 	sessionMgr.sessionFinished.connect(onSessionFinished)
 	summaryScreen.exitPressed.connect(onExitToMenu)
 	summaryScreen.visible = false
+	
+	audio.playMusic(bgmName)
 	
 	for child in cardContainer.get_children():
 		if child is enemyCard:
@@ -151,6 +155,8 @@ func onRoundWon(roundScore: float, totalScore: float) -> void:
 	print("Round cleared! Earned: %.1f | Global Score: %.1f" % [roundScore, totalScore])
 
 func onSessionFinished(victory: bool, totalScore: float, roundsCleared: int) -> void:
+	audio.playMusic(bgmName)
+	
 	setMatchActive(false)
 	hud.visible = false
 	draftScreen.visible = false

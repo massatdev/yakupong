@@ -3,6 +3,13 @@ extends Node
 const sfxFolder := "res://Globals/Assets/Audios/SFX/"
 const poolSize := 8
 
+const musicFolder := "res://Globals/Assets/Audios/Music/"
+
+@export var musicDb := -6.0
+
+var musicPlayer: AudioStreamPlayer
+var currentMusic := ""
+
 # nama grup -> daftar file (tanpa .mp3). Grup dengan banyak file dipilih acak.
 const groups := {
 	"bell": ["bellSFX"],
@@ -52,6 +59,11 @@ func _ready() -> void:
 	ambientTimer.timeout.connect(onAmbientTimeout)
 	add_child(ambientTimer)
 
+	musicPlayer = AudioStreamPlayer.new()
+	musicPlayer.bus = "Music"
+	musicPlayer.volume_db = musicDb
+	add_child(musicPlayer)
+	
 	gameState.runChanged.connect(updateBreathing)
 	updateBreathing()
 
@@ -75,6 +87,28 @@ func play(group: String, pitchVariation := 0.0, volumeDb := 0.0) -> void:
 	p.pitch_scale = 1.0 + randf_range(-pitchVariation, pitchVariation)
 	p.volume_db = volumeDb
 	p.play()
+
+func playMusic(fileName: String) -> void:
+	if fileName.is_empty():
+		return   # nggak ada track baru, lanjut yang lagi main
+	if fileName == currentMusic and musicPlayer.playing:
+		return   # track sama, jangan restart
+	var key := "music_" + fileName
+	if not cache.has(key):
+		var stream := load(musicFolder + fileName + ".mp3") as AudioStream
+		if stream == null:
+			push_warning("Music tidak ditemukan: " + fileName)
+			return
+		if stream is AudioStreamMP3:
+			stream.loop = true
+		cache[key] = stream
+	currentMusic = fileName
+	musicPlayer.stream = cache[key]
+	musicPlayer.play()
+
+func stopMusic() -> void:
+	currentMusic = ""
+	musicPlayer.stop()
 
 func getFreePlayer() -> AudioStreamPlayer:
 	for p in pool:
