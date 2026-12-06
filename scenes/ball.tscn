@@ -2,13 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bfn47gefooyqm" path="res://scripts/ball.gd" id="1_7s4qf"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_cxlvu"]
+[sub_resource type="SphereMesh" id="SphereMesh_8coow"]
+radius = 11.0
+height = 22.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=607571986]
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhc2j"]
+radius = 11.0
+
+[node name="ball" type="CharacterBody2D" unique_id=607571986]
 script = ExtResource("1_7s4qf")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=2143507725]
-polygon = PackedVector2Array(-1, -10, 1, -10, 5, -9, 8, -6, 10, -2, 10, 0, 10, 2, 8, 6, 5, 9, 1, 10, -1, 10, -5, 9, -8, 6, -10, 2, -10, 0, -10, -2, -8, -6, -5, -9)
+[node name="Polygon2D" type="MeshInstance2D" parent="." unique_id=289409160]
+mesh = SubResource("SphereMesh_8coow")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=858205339]
-shape = SubResource("CircleShape2D_cxlvu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937726900]
+shape = SubResource("CircleShape2D_qhc2j")

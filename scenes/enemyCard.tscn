@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b633oecvq6va4"]
+
+[ext_resource type="Script" uid="uid://xh4kriy5bssk" path="res://Pong/Scripts/enemyCard.gd" id="1_sad10"]
+
+[node name="enemyCard" type="Button" unique_id=1516389658]
+custom_minimum_size = Vector2(360, 460)
+offset_right = 360.0
+offset_bottom = 460.0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_sad10")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=435024372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2126721573]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="nameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1275067510]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="categoryLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=256233336]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="portraitRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=131895843]
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://btvnv2s4fdvi"]
+
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_fojrv"]
+[ext_resource type="Texture2D" uid="uid://dqgg11iovpjgx" path="res://assets/EnemyCard/eliteEnemiesProfile1.png" id="1_rs78c"]
+
+[resource]
+script = ExtResource("1_fojrv")
+enemyName = "Juggernaut"
+category = 1
+portrait = ExtResource("1_rs78c")
+baseRate = 400
+maxHealth = 500
+paddleColor = Color(0.29976195, 0.22102594, 0.0024065375, 1)
+moveSpeed = 740
+acceleration = 4000
+aimInaccuracy = 10.0
+reactionInterval = 0.1
+trackBallRetreating = true
+metadata/_custom_type_script = "uid://djo6fru4cm170"

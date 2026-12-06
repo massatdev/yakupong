@@ -1,51 +1,57 @@
 [gd_scene format=3 uid="uid://dj2tr11m3hst"]
 
+<<<<<<< Updated upstream:scenes/pong.tscn
 [ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://scenes/paddle.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://ge4x40j0tsap" path="res://scenes/ball.tscn" id="3_jyhfs"]
+=======
+[ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://Pong/Scripts/mainPong.gd" id="1_a5jqo"]
+[ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://Pong/Scenes/playerPaddle.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://4quqsgppblpt" path="res://Pong/Scenes/enemyPaddle.tscn" id="3_8je0i"]
+[ext_resource type="PackedScene" uid="uid://ge4x40j0tsap" path="res://Pong/Scenes/ball.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="4_8xo7i"]
+[ext_resource type="Script" uid="uid://dot41aqvn8l8g" path="res://Pong/Scripts/sessionManager.gd" id="5_8xo7i"]
+[ext_resource type="Resource" uid="uid://ccy3f40capgsb" path="res://Pong/Scripts/EnemyDatas/slackerEnemy.tres" id="7_cwe3r"]
+[ext_resource type="Resource" uid="uid://cp43j8xb04706" path="res://Pong/Scripts/EnemyDatas/drifterEnemy.tres" id="8_ik7ai"]
+[ext_resource type="Resource" uid="uid://bp3q83w3ra8u5" path="res://Pong/Scripts/EnemyDatas/sprinterEnemy.tres" id="9_w62jt"]
+[ext_resource type="Resource" uid="uid://b5301scssjctr" path="res://Pong/Scripts/EnemyDatas/shadowEnemy.tres" id="10_0kchc"]
+[ext_resource type="Resource" uid="uid://0rb50oe2x0xt" path="res://Pong/Scripts/EnemyDatas/wallEnemy.tres" id="11_icis0"]
+[ext_resource type="Resource" uid="uid://bt5mxy3vg58se" path="res://Pong/Scripts/EnemyDatas/aceEnemy.tres" id="12_q43gc"]
+[ext_resource type="Resource" uid="uid://cr8rk00lyo367" path="res://Pong/Scripts/EnemyDatas/phantomEnemy.tres" id="13_3mntf"]
+[ext_resource type="Resource" uid="uid://btvnv2s4fdvi" path="res://Pong/Scripts/EnemyDatas/juggernautEnemy.tres" id="14_51b37"]
+[ext_resource type="PackedScene" uid="uid://b633oecvq6va4" path="res://Pong/Scenes/enemyCard.tscn" id="15_ik7ai"]
+[ext_resource type="PackedScene" uid="uid://dvd8viprwrues" path="res://Pong/Scenes/sessionSummary.tscn" id="15_w62jt"]
+>>>>>>> Stashed changes:Pong/Scenes/pong.tscn
 
-[sub_resource type="GDScript" id="GDScript_tbgi4"]
-script/source = "extends Area2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
-size = Vector2(6.25, 1079)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xo7i"]
+size = Vector2(100, 1200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
 size = Vector2(1920, 7)
 
+[sub_resource type="Resource" id="Resource_a5jqo"]
+script = ExtResource("4_8xo7i")
+metadata/_custom_type_script = "uid://djo6fru4cm170"
+
 [node name="pong" type="Node2D" unique_id=285585168]
-script = ExtResource("1_sugp2")
+script = ExtResource("1_a5jqo")
+menuScenePath = "uid://dui12cv2yxkog"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=173542854]
 offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0.1584723, 0.15847233, 0.1584723, 1)
 
-[node name="paddle" parent="." unique_id=867840305 instance=ExtResource("1_o5qli")]
-position = Vector2(40, 490)
-speed = 1000.0
+[node name="goalPosts" type="Area2D" parent="." unique_id=1614449116]
+position = Vector2(960, 540)
 
-[node name="goalPosts" type="Area2D" parent="." unique_id=506549329]
-script = SubResource("GDScript_tbgi4")
+[node name="leftGoal" type="CollisionShape2D" parent="goalPosts" unique_id=1206963179]
+position = Vector2(1010, 0)
+shape = SubResource("RectangleShape2D_8xo7i")
 
-[node name="leftGoal" type="CollisionShape2D" parent="goalPosts" unique_id=1803207226]
-position = Vector2(2.875, 540.5)
-shape = SubResource("RectangleShape2D_tefeu")
-
-[node name="rightGoal" type="CollisionShape2D" parent="goalPosts" unique_id=448647058]
-position = Vector2(1917, 541)
-shape = SubResource("RectangleShape2D_tefeu")
+[node name="rightGoal" type="CollisionShape2D" parent="goalPosts" unique_id=1866380633]
+position = Vector2(-1010, 0)
+shape = SubResource("RectangleShape2D_8xo7i")
 
 [node name="walls" type="StaticBody2D" parent="." unique_id=1201045151]
 
@@ -58,4 +64,120 @@ position = Vector2(960, 1077)
 shape = SubResource("RectangleShape2D_sugp2")
 
 [node name="ball" parent="." unique_id=607571986 instance=ExtResource("3_jyhfs")]
-position = Vector2(971, 559)
+position = Vector2(960, 540)
+
+[node name="enemy" parent="." unique_id=867840305 node_paths=PackedStringArray("ball") instance=ExtResource("3_8je0i")]
+position = Vector2(1824, 540)
+data = SubResource("Resource_a5jqo")
+ball = NodePath("../ball")
+
+[node name="player" parent="." unique_id=2076725813 instance=ExtResource("1_o5qli")]
+position = Vector2(96, 540)
+speed = 750.0
+
+[node name="sessionManager" type="Node" parent="." unique_id=1891545441]
+script = ExtResource("5_8xo7i")
+enemyPool = Array[ExtResource("4_8xo7i")]([ExtResource("7_cwe3r"), ExtResource("8_ik7ai"), ExtResource("9_w62jt"), ExtResource("10_0kchc"), ExtResource("11_icis0"), ExtResource("12_q43gc"), ExtResource("13_3mntf"), ExtResource("14_51b37")])
+
+[node name="uiLayer" type="CanvasLayer" parent="." unique_id=1820687629]
+
+[node name="sessionSummary" parent="uiLayer" unique_id=1620934205 instance=ExtResource("15_w62jt")]
+
+[node name="hud" type="Control" parent="uiLayer" unique_id=770921425]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="roundLabel" type="Label" parent="uiLayer/hud" unique_id=535909673]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 24.0
+offset_right = 1160.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 32
+text = "ROUND 1 / 5"
+horizontal_alignment = 1
+
+[node name="goalFeedLabel" type="Label" parent="uiLayer/hud" unique_id=239342557]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 995.0
+offset_right = 1160.0
+offset_bottom = 1045.0
+theme_override_font_sizes/font_size = 28
+text = "> Player Scored!"
+horizontal_alignment = 1
+
+[node name="playerHeartsLabel" type="Label" parent="uiLayer/hud" unique_id=1946988954]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 1040.0
+offset_right = 110.0
+offset_bottom = 1280.0
+rotation = 4.712389
+theme_override_font_sizes/font_size = 64
+text = "<3
+<3
+<3"
+
+[node name="enemyHeartsLabel" type="Label" parent="uiLayer/hud" unique_id=730151773]
+layout_mode = 0
+offset_left = 1520.0
+offset_top = 1040.0
+offset_right = 1610.0
+offset_bottom = 1420.0
+rotation = 4.712389
+theme_override_font_sizes/font_size = 64
+text = "<3
+<3
+<3"
+vertical_alignment = 2
+
+[node name="draftScreen" type="Control" parent="uiLayer" unique_id=1661716478]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="dimBackground" type="ColorRect" parent="uiLayer/draftScreen" unique_id=2093941084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6666667)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="uiLayer/draftScreen" unique_id=576967816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="draftTitleLabel" type="Label" parent="uiLayer/draftScreen/VBoxContainer" unique_id=411711376]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="cardContainer" type="HBoxContainer" parent="uiLayer/draftScreen/VBoxContainer" unique_id=1300342259]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="enemyCard1" parent="uiLayer/draftScreen/VBoxContainer/cardContainer" unique_id=1516389658 instance=ExtResource("15_ik7ai")]
+layout_mode = 2
+
+[node name="enemyCard2" parent="uiLayer/draftScreen/VBoxContainer/cardContainer" unique_id=1158400176 instance=ExtResource("15_ik7ai")]
+layout_mode = 2
+
+[node name="enemyCard3" parent="uiLayer/draftScreen/VBoxContainer/cardContainer" unique_id=1202129786 instance=ExtResource("15_ik7ai")]
+layout_mode = 2
