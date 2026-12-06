@@ -11,7 +11,7 @@ signal dialogueHideRequested
 signal inputLockChanged(locked: bool)
 signal endingTriggered
 
-const quotaTargets: Array[int] = [100, 400, 1000, 3000, 8000]
+const quotaTargets: Array[int] = [10000, 40000, 100000, 300000, 800000, 2000000, 5000000, 10000000]
 const daysPerQuota: int = 3
 const coinsPay: int = 5
 const maxStress: int = 10
