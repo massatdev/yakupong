@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ditlg8jg1and3" path="res://MainGame/Scripts/dialogueTextController.gd" id="7_mknq5"]
 [ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_nkyxo"]
 [ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="8_yd5wb"]
+[ext_resource type="Script" uid="uid://bu6ds78oa2nwx" path="res://Computer/Scripts/sfx.gd" id="12_fop2o"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oymy0"]
 shader = ExtResource("6_4dljx")
@@ -292,3 +293,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("8_yd5wb")
+
+[node name="sfx" type="Node" parent="." unique_id=677342873]
+script = ExtResource("12_fop2o")

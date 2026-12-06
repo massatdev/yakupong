@@ -5,7 +5,7 @@ extends Node2D
 
 @export var maxPlayerHealth: int = 300
 @export var goalDamage: int = 100
-@export var baseBallSpeed: float = 450.0
+@export var baseBallSpeed: float = 450.0 * gameState.getTimeScale()
 
 @onready var sessionMgr: sessionManager = $sessionManager
 @onready var ball: CharacterBody2D = $ball

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dlsnoesn2s3c2"]
+
+[ext_resource type="Texture2D" uid="uid://bhpuejq2yvelh" path="res://MainGame/Assets/Images/Items/d20.png" id="1_746bu"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_i5rds"]
+
+[resource]
+script = ExtResource("1_i5rds")
+id = "d20"
+displayName = "D20"
+price = 3
+icon = ExtResource("1_746bu")
+rollsD20 = true
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

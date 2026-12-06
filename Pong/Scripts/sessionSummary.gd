@@ -12,6 +12,7 @@ signal exitPressed
 func _ready() -> void:
 	exitButton.text = " EXIT TO MENU"
 	exitButton.pressed.connect(onExitButtonPressed)
+	exitPressed.connect(gameState.markPongPlayed)
 	exitButton.mouse_entered.connect(func(): exitButton.text = "> EXIT TO MENU")
 	exitButton.mouse_exited.connect(func(): exitButton.text = " EXIT TO MENU")
 

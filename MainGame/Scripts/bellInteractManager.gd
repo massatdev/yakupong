@@ -6,5 +6,5 @@ func _ready():
 
 func onInputEvent(_viewport, event, _shapeIdx):
 	if event.is_action_pressed("click"):
-		print("Panggil Waiter")
+		audio.play("bell")
 		gameState.shopToggled.emit()

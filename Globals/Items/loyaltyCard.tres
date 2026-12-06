@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dq8e3jcf82wlq"]
+
+[ext_resource type="Texture2D" uid="uid://b1t1ccqk0yb4c" path="res://MainGame/Assets/Images/Items/loyalty_card.png" id="1_74nmp"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_m1m4u"]
+
+[resource]
+script = ExtResource("1_m1m4u")
+id = "loyaltyCard"
+displayName = "Loyalty Card"
+price = 5
+icon = ExtResource("1_74nmp")
+shopDiscountMult = 0.5
+discountAllItems = true
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

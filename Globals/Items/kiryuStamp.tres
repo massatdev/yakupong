@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://syms50ve3orw"]
+
+[ext_resource type="Texture2D" uid="uid://ckcgtwvqefjaw" path="res://MainGame/Assets/Images/Items/stamp.png" id="1_ljjlw"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_tg6dq"]
+
+[resource]
+script = ExtResource("1_tg6dq")
+id = "kiryuStamp"
+displayName = "Kiryu's Stamp"
+price = 5
+icon = ExtResource("1_ljjlw")
+creditMultAfterYakuza = 5.0
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

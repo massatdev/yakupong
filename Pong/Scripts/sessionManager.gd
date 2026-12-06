@@ -64,6 +64,21 @@ func drawEnemyChoices(count: int) -> Array[enemyData]:
 		if choices.size() < count:
 			choices.append(enemy)
 	
+	if gameState.shouldForceSpecialEnemy():
+		var hasSpecial := false
+		for e in choices:
+			if e.category == enemyData.paddleCategory.SPECIAL:
+				hasSpecial = true
+		if not hasSpecial:
+			var specials:Array[enemyData] = []
+			for e in enemyPool:
+				if e != null and e.category == enemyData.paddleCategory.SPECIAL:
+					specials.append(e)
+			if not specials.is_empty() and not choices.is_empty():
+				choices[randi() % choices.size()] = specials.pick_random()
+	
+	return choices
+	
 	return choices
 
 func selectEnemy(chosenEnemy: enemyData) -> void:
@@ -88,9 +103,14 @@ func reportRoundResult(playerWon: bool, playerHealth: int, enemyHealth: int, sco
 		return
 	
 	var healthDiff:= maxi(0, playerHealth - enemyHealth)
-	var roundScore:= (activeEnemy.baseRate + healthDiff) * scoreModifier
+	var baseScore:= (activeEnemy.baseRate + healthDiff) * scoreModifier
+
+	# Kiryu's stamp: special enemy = yakuza, harus dinotif SEBELUM credit ditambah
+	if activeEnemy.category == enemyData.paddleCategory.SPECIAL:
+		gameState.notifyYakuzaDefeated()
+
+	var roundScore:int = gameState.addCreditsFromPong(baseScore)
 	globalScore += roundScore
-	roundWon.emit(roundScore, globalScore)
 	
 	cooldownDecrement()
 	

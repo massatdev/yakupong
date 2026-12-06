@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b3t7ab525ufu6" path="res://MainGame/Assets/Images/yakuponMainAreaNoItem-1.png" id="2_sut4l"]
 [ext_resource type="Script" uid="uid://cifk6wjqrb2mb" path="res://MainGame/Scripts/screenInteractManager.gd" id="3_4bhc6"]
 [ext_resource type="Script" uid="uid://cfs7gs3ndski7" path="res://MainGame/Scripts/bellInteractManager.gd" id="4_xuvwu"]
-[ext_resource type="Script" uid="uid://dvsy0aribb8j2" path="res://MainGame/Scenes/eyesScript.gd" id="5_eny6a"]
+[ext_resource type="Script" uid="uid://dvsy0aribb8j2" path="res://MainGame/Scripts/eyesScript.gd" id="5_eny6a"]
 [ext_resource type="Script" uid="uid://cujt13u1yt6sm" path="res://Globals/Scripts/areaHoverEffect.gd" id="5_gpnmr"]
 [ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="6_dql36"]
 [ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_ov1mn"]
@@ -18,6 +18,9 @@
 [ext_resource type="Script" uid="uid://ditlg8jg1and3" path="res://MainGame/Scripts/dialogueTextController.gd" id="13_7jl2u"]
 [ext_resource type="Script" uid="uid://4vmko6r701p0" path="res://MainGame/Scripts/shopLayer.gd" id="15_di1eq"]
 [ext_resource type="PackedScene" uid="uid://cxpvg1f1vtpso" path="res://MainGame/Scenes/shopButton.tscn" id="16_cu3gy"]
+[ext_resource type="VideoStream" uid="uid://b526ur2s2kwyv" path="res://MainGame/Assets/Anim/gameOverVid.ogv" id="19_dhadk"]
+[ext_resource type="VideoStream" uid="uid://oe5k34qytnw2" path="res://MainGame/Assets/Anim/dayChange.ogv" id="20_f081r"]
+[ext_resource type="Script" uid="uid://b4qdl0kggt3a0" path="res://MainGame/Scripts/inputBlockerControl.gd" id="21_3xgbf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ov1mn"]
 shader = ExtResource("6_dql36")
@@ -84,8 +87,10 @@ polygon = PackedVector2Array(724, 294, 822, 288, 1070, 289, 1199, 293, 1194, 674
 [node name="hoverEffect" type="Node2D" parent="screen" unique_id=425330686]
 script = ExtResource("5_gpnmr")
 
-[node name="Eyes" type="Area2D" parent="." unique_id=2092672851]
+[node name="Eyes" type="Area2D" parent="." unique_id=2092672851 node_paths=PackedStringArray("vignette", "dayVideo")]
 script = ExtResource("5_eny6a")
+vignette = NodePath("../CanvasLayer/Vignette")
+dayVideo = NodePath("../AnimPlayer/DayChange")
 
 [node name="clickableEyes" type="CollisionPolygon2D" parent="Eyes" unique_id=2018297217]
 polygon = PackedVector2Array(-21, 591, -21, 597, -5, 606, -2, 627, -11, 640, -22, 644, -75, 655, -95, 651, -137, 665, -167, 670, -174, 676, -174, 683, -169, 692, -166, 694, -155, 697, -145, 701, -137, 705, -135, 710, -129, 715, -116, 723, -111, 727, -108, 731, -91, 734, -90, 742, -81, 746, -46, 734, -23, 724, 40, 695, 55, 695, 55, 701, 60, 710, 69, 728, 80, 728, 84, 727, 110, 727, 117, 724, 123, 716, 166, 683, 187, 683, 219, 665, 248, 651, 303, 616, 324, 575, 331, 551, 323, 527, 316, 509, 306, 502, 306, 495, 307, 488, 322, 459, 339, 443, 339, 436, 324, 431, 319, 426, 316, 416, 323, 386, 323, 348, 316, 324, 319, 314, 318, 297, 312, 291, 313, 268, 305, 258, 296, 258, 286, 240, 282, 211, 277, 208, 270, 208, 271, 553)
@@ -225,7 +230,7 @@ script = ExtResource("8_sut4l")
 metadata/_edit_lock_ = true
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=292601552]
-layer = 2
+layer = 11
 
 [node name="MarginContainer" type="MarginContainer" parent="DialogueLayer" unique_id=558387384]
 anchors_preset = 12
@@ -253,3 +258,42 @@ theme_override_font_sizes/mono_font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_7jl2u")
+
+[node name="AnimPlayer" type="CanvasLayer" parent="." unique_id=1777753971]
+layer = 100
+
+[node name="GameOver" type="VideoStreamPlayer" parent="AnimPlayer" unique_id=1863830381]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stream = ExtResource("19_dhadk")
+autoplay = true
+expand = true
+
+[node name="DayChange" type="VideoStreamPlayer" parent="AnimPlayer" unique_id=552393705]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("20_f081r")
+autoplay = true
+expand = true
+
+[node name="InputBlocker" type="CanvasLayer" parent="." unique_id=157622803]
+layer = 50
+script = ExtResource("21_3xgbf")
+
+[node name="Blocker" type="Control" parent="InputBlocker" unique_id=1603504264]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

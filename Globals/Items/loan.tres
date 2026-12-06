@@ -9,4 +9,6 @@ id = "loan"
 displayName = "Loan"
 price = 5
 icon = ExtResource("1_5cskw")
+creditMult = 0.8
+instantCreditMult = 3.0
 metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

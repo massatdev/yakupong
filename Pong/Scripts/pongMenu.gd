@@ -1,6 +1,7 @@
 extends Control
 
 @export_file("*.tscn") var gameScenePath: String = "res://Pong/Scenes/pong.tscn"
+@export_file("*.tscn") var exitScene: String
 
 @onready var playButton: Button = $MarginContainer/VBoxContainer/buttonList/playButton
 @onready var quitButton: Button = $MarginContainer/VBoxContainer/buttonList/quitButton
@@ -35,4 +36,4 @@ func onPlayPressed() -> void:
 	get_tree().change_scene_to_file(gameScenePath)
 
 func onQuitPressed() -> void:
-	get_tree().quit()
+	get_tree().change_scene_to_file(exitScene)

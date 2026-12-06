@@ -13,7 +13,7 @@ func setup(id: String) -> void:
 		return
 	buttonIcon.texture = item.icon
 	nameLabel.text = item.displayName
-	priceLabel.text = gameState.formatYen(item.price)
+	priceLabel.text = gameState.formatYen(gameState.getPrice(id))
 	pressed.connect(onPressed)
 	updatePriceColor()
 	gameState.runChanged.connect(updatePriceColor)
@@ -35,5 +35,5 @@ func updatePriceColor() -> void:
 	var item := itemDB.getItem(itemId)
 	if item == null:
 		return
-	var canAfford := gameState.run.coins >= item.price
+	var canAfford := gameState.run.coins >= gameState.getPrice(itemId)
 	priceLabel.modulate = Color.WHITE if canAfford else Color(1.0, 0.4, 0.4)
