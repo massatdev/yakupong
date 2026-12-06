@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://chtgl083j5kra"]
+
+[ext_resource type="Script" uid="uid://x52lfcnj8yux" path="res://MainMenu/Scripts/mainMenu.gd" id="1_ebwrb"]
+[ext_resource type="Texture2D" uid="uid://cu756maylket2" path="res://MainMenu/Assets/mainMenu.png" id="2_fhsnp"]
+[ext_resource type="PackedScene" uid="uid://bdacingd7g2y4" path="res://MainMenu/Scenes/settingsMenu.tscn" id="2_ka18u"]
+[ext_resource type="Texture2D" uid="uid://dknk03mlnxh4f" path="res://MainMenu/Assets/yakuponLogo.png" id="3_vuo6t"]
+[ext_resource type="PackedScene" uid="uid://dsd3uboicbccj" path="res://MainMenu/Scenes/creditsMenu.tscn" id="4_7rfmj"]
+[ext_resource type="AudioStream" uid="uid://da3gl2ssosevo" path="res://MainMenu/Assets/inGameMusicPon.mp3" id="4_ka18u"]
+
+[node name="mainMenu" type="Control" unique_id=861219770]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ebwrb")
+
+[node name="backgroundRect" type="TextureRect" parent="." unique_id=2062532949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fhsnp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1220092176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=561906639]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="titleRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=432778364]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+texture = ExtResource("3_vuo6t")
+expand_mode = 5
+
+[node name="buttonContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1287255618]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="playButton" type="Button" parent="MarginContainer/VBoxContainer/buttonContainer" unique_id=2137751829]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 48
+text = "> PLAY"
+alignment = 0
+icon_alignment = 2
+
+[node name="settingsButton" type="Button" parent="MarginContainer/VBoxContainer/buttonContainer" unique_id=1172109471]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+text = "> SETTINGS"
+alignment = 0
+
+[node name="creditsButton" type="Button" parent="MarginContainer/VBoxContainer/buttonContainer" unique_id=35980799]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+text = "> CREDITS
+"
+alignment = 0
+
+[node name="quitButton" type="Button" parent="MarginContainer/VBoxContainer/buttonContainer" unique_id=2046640015]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+text = "> QUIT"
+alignment = 0
+
+[node name="settingsMenu" parent="." unique_id=1449832458 instance=ExtResource("2_ka18u")]
+visible = false
+layout_mode = 1
+
+[node name="creditsMenu" parent="." unique_id=1540837415 instance=ExtResource("4_7rfmj")]
+visible = false
+layout_mode = 1
+
+[node name="bgmPlayer" type="AudioStreamPlayer" parent="." unique_id=326055350]
+stream = ExtResource("4_ka18u")
+volume_db = -10.0
+autoplay = true

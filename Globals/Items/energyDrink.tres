@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dwad6bohdwyk"]
+
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_7svb4"]
+[ext_resource type="Texture2D" uid="uid://cmk01gl1dqebh" path="res://MainGame/Assets/Images/Items/energy_drink.png" id="1_v7l8m"]
+
+[resource]
+script = ExtResource("1_7svb4")
+id = "energyDrink"
+displayName = "Energy Drink"
+price = 2
+icon = ExtResource("1_v7l8m")
+useSound = "soda"
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

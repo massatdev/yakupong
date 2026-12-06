@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://bt5mxy3vg58se"]
+
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_81smh"]
+[ext_resource type="Texture2D" uid="uid://dqgg11iovpjgx" path="res://assets/EnemyCard/eliteEnemiesProfile1.png" id="1_lbt3o"]
+
+[resource]
+script = ExtResource("1_81smh")
+enemyName = "Ace"
+category = 1
+portrait = ExtResource("1_lbt3o")
+baseRate = 325
+maxHealth = 400
+paddleColor = Color(0.95686275, 0.24705882, 0.36862746, 1)
+moveSpeed = 820
+acceleration = 3800
+aimInaccuracy = 15.0
+reactionInterval = 0.12
+trackBallRetreating = true
+metadata/_custom_type_script = "uid://djo6fru4cm170"

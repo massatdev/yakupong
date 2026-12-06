@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dui12cv2yxkog"]
+
+[ext_resource type="Script" uid="uid://c7c7gqx3127b2" path="res://Pong/Scripts/pongMenu.gd" id="1_b0haf"]
+[ext_resource type="Script" uid="uid://bu6ds78oa2nwx" path="res://Computer/Scripts/sfx.gd" id="2_80fll"]
+[ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="3_bmggv"]
+[ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="4_655yt"]
+[ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="5_mkvvq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5cj2s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eec0g"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.14901961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kdoj"]
+bg_color = Color(1, 1, 1, 0.39607844)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t0tne"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h14kl"]
+shader = ExtResource("3_bmggv")
+shader_parameter/pixel_size = 2.0
+shader_parameter/lod_blur = 0.7
+shader_parameter/chroma_offset_px = 0.8
+shader_parameter/saturation = 0.78
+shader_parameter/contrast = 0.9
+shader_parameter/shadow_lift = 0.06
+shader_parameter/scanline_strength = 0.04
+shader_parameter/vignette_strength = 0.1
+shader_parameter/noise_strength = 0.025
+shader_parameter/noise_speed = 18.0
+shader_parameter/base_jitter_px = 0.08
+shader_parameter/base_jitter_speed = 12.0
+shader_parameter/glitchiness = 0.18
+shader_parameter/glitch_rate = 6.0
+shader_parameter/glitch_shift_px = 1.8
+shader_parameter/glitch_window_min = 0.03
+shader_parameter/glitch_window_max = 0.1
+shader_parameter/blue_band_start_y = 0.45
+shader_parameter/blue_band_speed = 0.06
+shader_parameter/blue_band_width = 0.035
+shader_parameter/blue_band_strength = 0.1
+shader_parameter/blue_band_glitch = 0.25
+shader_parameter/blue_band_distort_px = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nxk68"]
+shader = ExtResource("4_655yt")
+shader_parameter/innerRadius = 0.400000019
+shader_parameter/softness = 0.25000001117647996
+shader_parameter/vignetteColor = Color(0, 0, 0, 1)
+
+[node name="pongMenu" type="Control" unique_id=2016151812]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b0haf")
+gameScenePath = "uid://dj2tr11m3hst"
+exitScene = "uid://bgenlv6h6yfkm"
+bgmName = "inGamePong"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=99200231]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1822358115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=735744861]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+
+[node name="titleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1956027500]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "The
+PONG 
+game 
+!!!"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1714776673]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="buttonList" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=594231180]
+layout_mode = 2
+
+[node name="playButton" type="Button" parent="MarginContainer/VBoxContainer/buttonList" unique_id=2103657520]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5cj2s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eec0g")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4kdoj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t0tne")
+text = "PLAY"
+alignment = 0
+
+[node name="quitButton" type="Button" parent="MarginContainer/VBoxContainer/buttonList" unique_id=1941844812]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5cj2s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eec0g")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4kdoj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_t0tne")
+text = "QUIT"
+alignment = 0
+
+[node name="sfx" type="Node" parent="." unique_id=227204347]
+script = ExtResource("2_80fll")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2073461243]
+layer = 10
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=2016110667]
+material = SubResource("ShaderMaterial_h14kl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=854119259]
+material = SubResource("ShaderMaterial_nxk68")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_mkvvq")
+metadata/_edit_lock_ = true

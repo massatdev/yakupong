@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://4quqsgppblpt"]
+
+[ext_resource type="Script" uid="uid://mlq4rn3ydx13" path="res://Pong/Scripts/enemyPaddle.gd" id="1_qaguc"]
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="2_387jx"]
+
+[sub_resource type="Resource" id="Resource_387jx"]
+script = ExtResource("2_387jx")
+metadata/_custom_type_script = "uid://djo6fru4cm170"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7wee"]
+size = Vector2(24, 150)
+
+[node name="enemy" type="CharacterBody2D" unique_id=867840305]
+script = ExtResource("1_qaguc")
+data = SubResource("Resource_387jx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1882928243]
+offset_left = -12.0
+offset_top = -75.0
+offset_right = 12.0
+offset_bottom = 75.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=245652230]
+shape = SubResource("RectangleShape2D_y7wee")

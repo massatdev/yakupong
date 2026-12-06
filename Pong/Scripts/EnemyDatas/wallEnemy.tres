@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://0rb50oe2x0xt"]
+
+[ext_resource type="Texture2D" uid="uid://bx2p22lal0u3f" path="res://assets/EnemyCard/commonEnemiesProfile2.png" id="1_4sdd2"]
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_cu4fj"]
+
+[resource]
+script = ExtResource("1_cu4fj")
+enemyName = "Wall"
+portrait = ExtResource("1_4sdd2")
+baseRate = 200
+maxHealth = 400
+paddleColor = Color(0.0627451, 0.7254902, 0.5058824, 1)
+moveSpeed = 450
+acceleration = 3000
+aimInaccuracy = 18.0
+reactionInterval = 0.6
+metadata/_custom_type_script = "uid://djo6fru4cm170"

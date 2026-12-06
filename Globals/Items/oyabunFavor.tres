@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dglwmcxqn1uyn"]
+
+[ext_resource type="Texture2D" uid="uid://bcr67hkalw1i1" path="res://MainGame/Assets/Images/Items/token.png" id="1_awmum"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_lfusi"]
+
+[resource]
+script = ExtResource("1_lfusi")
+id = "oyabunFavor"
+displayName = "Oyabun's Favor"
+price = 5
+icon = ExtResource("1_awmum")
+durationDays = 3
+creditMult = 5.0
+stressMult = 2.0
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

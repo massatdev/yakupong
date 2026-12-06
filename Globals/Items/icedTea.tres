@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://byb4eg5rbkeju"]
+
+[ext_resource type="Texture2D" uid="uid://ba87ccerw3iot" path="res://MainGame/Assets/Images/Items/ice_tea.png" id="1_e6rd7"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_ofbmd"]
+
+[resource]
+script = ExtResource("1_ofbmd")
+id = "icedTea"
+displayName = "Iced Tea"
+price = 3
+icon = ExtResource("1_e6rd7")
+creditMult = 2.0
+useSound = "gulp"
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

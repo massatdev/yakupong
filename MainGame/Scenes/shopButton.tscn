@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cxpvg1f1vtpso"]
+
+[ext_resource type="Script" uid="uid://w0a6pdmwtb07" path="res://MainGame/Scripts/shopButton.gd" id="1_x6hsa"]
+
+[node name="ShopButton" type="Button" unique_id=1225628840]
+custom_minimum_size = Vector2(200, 60)
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_x6hsa")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=403952907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=119578995]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1096459438]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2114873057]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Price" type="Label" parent="MarginContainer/HBoxContainer" unique_id=827152340]
+layout_mode = 2
+horizontal_alignment = 2

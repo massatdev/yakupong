@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dqo4haxor5ucu"]
+
+[ext_resource type="Texture2D" uid="uid://blqd10s428eq5" path="res://MainGame/Assets/Images/key.png" id="1_1spub"]
+[ext_resource type="Script" uid="uid://dfcm3nr5lapln" path="res://MainGame/Scripts/keyController.gd" id="2_3xfhl"]
+[ext_resource type="Script" uid="uid://fgi7iswoarn" path="res://Globals/Scripts/hoverEffect.gd" id="2_qoi2q"]
+
+[node name="Key" type="Node2D" unique_id=2096768064]
+script = ExtResource("2_3xfhl")
+
+[node name="KeySprite" type="Sprite2D" parent="." unique_id=1580800023]
+scale = Vector2(0.45763546, 0.45763546)
+texture = ExtResource("1_1spub")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=106197318]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=747438273]
+polygon = PackedVector2Array(-27, -167, -68, -131, -76, -65, -56, -27, -23, -11, -37, 151, -6, 186, 6, 186, 42, 143, 34, -14, 56, -25, 80, -64, 76, -126, 30, -168)
+
+[node name="hoverEffect" type="Node" parent="Area2D" unique_id=1549277424 node_paths=PackedStringArray("visual")]
+script = ExtResource("2_qoi2q")
+visual = NodePath("")

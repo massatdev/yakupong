@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://cr8rk00lyo367"]
+
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_q6nvk"]
+[ext_resource type="Texture2D" uid="uid://dqgg11iovpjgx" path="res://assets/EnemyCard/eliteEnemiesProfile1.png" id="1_yy2ba"]
+
+[resource]
+script = ExtResource("1_q6nvk")
+enemyName = "Phantom"
+category = 1
+portrait = ExtResource("1_yy2ba")
+baseRate = 350
+maxHealth = 400
+paddleColor = Color(0.4912721, 0.09393754, 0.48566848, 1)
+moveSpeed = 920
+acceleration = 5200
+aimInaccuracy = 55.0
+reactionInterval = 0.06
+trackBallRetreating = true
+metadata/_custom_type_script = "uid://djo6fru4cm170"

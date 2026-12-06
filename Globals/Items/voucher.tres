@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dgu0h30gtotqm"]
+
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_jbnah"]
+[ext_resource type="Texture2D" uid="uid://bebiqlnbtr42f" path="res://MainGame/Assets/Images/Items/voucher.png" id="1_m83lc"]
+
+[resource]
+script = ExtResource("1_jbnah")
+id = "voucher"
+displayName = "Store Voucher"
+price = 3
+icon = ExtResource("1_m83lc")
+shopDiscountMult = 0.5
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

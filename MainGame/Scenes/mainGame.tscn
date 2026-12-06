@@ -5,8 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://b3t7ab525ufu6" path="res://MainGame/Assets/Images/yakuponMainAreaNoItem-1.png" id="2_sut4l"]
 [ext_resource type="Script" uid="uid://cifk6wjqrb2mb" path="res://MainGame/Scripts/screenInteractManager.gd" id="3_4bhc6"]
 [ext_resource type="Script" uid="uid://cfs7gs3ndski7" path="res://MainGame/Scripts/bellInteractManager.gd" id="4_xuvwu"]
+[ext_resource type="Script" uid="uid://dvsy0aribb8j2" path="res://MainGame/Scripts/eyesScript.gd" id="5_eny6a"]
+[ext_resource type="Script" uid="uid://cujt13u1yt6sm" path="res://Globals/Scripts/areaHoverEffect.gd" id="5_gpnmr"]
 [ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="6_dql36"]
 [ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="7_ov1mn"]
+[ext_resource type="PackedScene" uid="uid://dqo4haxor5ucu" path="res://MainGame/Scenes/key.tscn" id="8_8jfgc"]
 [ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="8_sut4l"]
 [ext_resource type="PackedScene" uid="uid://c8k4evr2u0y6b" path="res://MainGame/Scenes/mesinKopi.tscn" id="9_lobv4"]
 [ext_resource type="PackedScene" uid="uid://djo1ihet00ccb" path="res://MainGame/Scenes/omikuji.tscn" id="10_bfb77"]
@@ -14,6 +17,13 @@
 [ext_resource type="Script" uid="uid://h35jyiowvn23" path="res://MainGame/Scripts/inventoryConsumable.gd" id="12_p0f38"]
 [ext_resource type="PackedScene" uid="uid://c61nda0y3wc7w" path="res://MainGame/Scenes/wallet.tscn" id="13_0sind"]
 [ext_resource type="Script" uid="uid://ditlg8jg1and3" path="res://MainGame/Scripts/dialogueTextController.gd" id="13_7jl2u"]
+[ext_resource type="Script" uid="uid://bev23x4w1vgkq" path="res://MainGame/Scripts/doorController.gd" id="14_mx8l7"]
+[ext_resource type="Script" uid="uid://4vmko6r701p0" path="res://MainGame/Scripts/shopLayer.gd" id="15_di1eq"]
+[ext_resource type="PackedScene" uid="uid://cxpvg1f1vtpso" path="res://MainGame/Scenes/shopButton.tscn" id="16_cu3gy"]
+[ext_resource type="VideoStream" uid="uid://b526ur2s2kwyv" path="res://MainGame/Assets/Anim/gameOverVid.ogv" id="19_dhadk"]
+[ext_resource type="VideoStream" uid="uid://oe5k34qytnw2" path="res://MainGame/Assets/Anim/dayChange.ogv" id="20_f081r"]
+[ext_resource type="Script" uid="uid://b4qdl0kggt3a0" path="res://MainGame/Scripts/inputBlockerControl.gd" id="21_3xgbf"]
+[ext_resource type="VideoStream" uid="uid://2bbhfg8wem0b" path="res://MainGame/Assets/Anim/yakuponEnding.ogv" id="23_o00gv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ov1mn"]
 shader = ExtResource("6_dql36")
@@ -49,6 +59,7 @@ shader_parameter/vignetteColor = Color(0, 0, 0, 1)
 
 [node name="MainScene" type="Node2D" unique_id=534632230]
 script = ExtResource("1_2gnak")
+endingNextScene = "uid://bhjaq1cc60t42"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1258856013]
 position = Vector2(960, 540)
@@ -77,12 +88,29 @@ targetScene = "uid://bgenlv6h6yfkm"
 [node name="clickableScreen" type="CollisionPolygon2D" parent="screen" unique_id=1911162633]
 polygon = PackedVector2Array(724, 294, 822, 288, 1070, 289, 1199, 293, 1194, 674, 1054, 693, 868, 692, 728, 672)
 
+[node name="hoverEffect" type="Node2D" parent="screen" unique_id=425330686]
+script = ExtResource("5_gpnmr")
+
+[node name="Eyes" type="Area2D" parent="." unique_id=2092672851 node_paths=PackedStringArray("vignette", "dayVideo")]
+script = ExtResource("5_eny6a")
+vignette = NodePath("../CanvasLayer/Vignette")
+dayVideo = NodePath("../AnimPlayer/DayChange")
+
+[node name="clickableEyes" type="CollisionPolygon2D" parent="Eyes" unique_id=2018297217]
+polygon = PackedVector2Array(-21, 591, -21, 597, -5, 606, -2, 627, -11, 640, -22, 644, -75, 655, -95, 651, -137, 665, -167, 670, -174, 676, -174, 683, -169, 692, -166, 694, -155, 697, -145, 701, -137, 705, -135, 710, -129, 715, -116, 723, -111, 727, -108, 731, -91, 734, -90, 742, -81, 746, -46, 734, -23, 724, 40, 695, 55, 695, 55, 701, 60, 710, 69, 728, 80, 728, 84, 727, 110, 727, 117, 724, 123, 716, 166, 683, 187, 683, 219, 665, 248, 651, 303, 616, 324, 575, 331, 551, 323, 527, 316, 509, 306, 502, 306, 495, 307, 488, 322, 459, 339, 443, 339, 436, 324, 431, 319, 426, 316, 416, 323, 386, 323, 348, 316, 324, 319, 314, 318, 297, 312, 291, 313, 268, 305, 258, 296, 258, 286, 240, 282, 211, 277, 208, 270, 208, 271, 553)
+
+[node name="hoverEffect" type="Node2D" parent="Eyes" unique_id=1762395071]
+script = ExtResource("5_gpnmr")
+
 [node name="bell" type="Area2D" parent="." unique_id=423623611]
 script = ExtResource("4_xuvwu")
 
-[node name="clickableScreen" type="CollisionPolygon2D" parent="bell" unique_id=205564834]
+[node name="clickableBell" type="CollisionPolygon2D" parent="bell" unique_id=205564834]
 position = Vector2(1013, 270)
 polygon = PackedVector2Array(918, 457, 956, 443, 952, 423, 968, 413, 981, 413, 992, 424, 987, 441, 1008, 443, 1026, 462, 1041, 488, 1044, 525, 1028, 543, 994, 551, 953, 552, 919, 539, 899, 524, 898, 497)
+
+[node name="hoverEffect" type="Node2D" parent="bell" unique_id=1076415333]
+script = ExtResource("5_gpnmr")
 
 [node name="MesinKopi" parent="." unique_id=1054272762 instance=ExtResource("9_lobv4")]
 position = Vector2(1007, 472)
@@ -140,6 +168,59 @@ position = Vector2(72, 898)
 [node name="Slot5" type="Marker2D" parent="InventoryConsumable2" unique_id=2027843734]
 position = Vector2(205, 857)
 
+[node name="Wallet" parent="." unique_id=1239244489 instance=ExtResource("13_0sind")]
+position = Vector2(435.00003, 777)
+scale = Vector2(0.15, 0.15)
+
+[node name="Wallet2" parent="." unique_id=1919033902 instance=ExtResource("13_0sind")]
+position = Vector2(4532, 777)
+scale = Vector2(0.15, 0.15)
+
+[node name="Key" parent="." unique_id=2096768064 instance=ExtResource("8_8jfgc")]
+position = Vector2(1781, 830)
+scale = Vector2(0.4, 0.4)
+
+[node name="Door" type="Area2D" parent="." unique_id=1601912163]
+script = ExtResource("14_mx8l7")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Door" unique_id=954389611]
+polygon = PackedVector2Array(2751, -103, 2915, -117, 3101, -115, 3265, -101, 3269, 1101, 3175, 1117, 2845, 1116, 2748, 1102)
+
+[node name="ShopLayer" type="CanvasLayer" parent="." unique_id=130911432]
+layer = 5
+script = ExtResource("15_di1eq")
+buttonScene = ExtResource("16_cu3gy")
+
+[node name="Backdrop" type="Control" parent="ShopLayer" unique_id=756148482]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Panel" type="PanelContainer" parent="ShopLayer" unique_id=1852916267]
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 200.0
+offset_right = 150.0
+offset_bottom = 700.0
+grow_horizontal = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopLayer/Panel" unique_id=505514422]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ItemList" type="VBoxContainer" parent="ShopLayer/Panel/MarginContainer" unique_id=1084054664]
+layout_mode = 2
+mouse_filter = 2
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=593228873]
 layer = 10
 
@@ -164,12 +245,15 @@ mouse_filter = 2
 script = ExtResource("8_sut4l")
 metadata/_edit_lock_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=558387384]
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=292601552]
+layer = 11
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueLayer" unique_id=558387384]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -100.0
+offset_top = -196.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -179,7 +263,7 @@ theme_override_constants/margin_right = 256
 theme_override_constants/margin_bottom = 64
 metadata/_edit_lock_ = true
 
-[node name="DialogueText" type="RichTextLabel" parent="CanvasLayer/MarginContainer" unique_id=659231386]
+[node name="DialogueText" type="RichTextLabel" parent="DialogueLayer/MarginContainer" unique_id=659231386]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 32
@@ -191,10 +275,49 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_7jl2u")
 
-[node name="Wallet" parent="." unique_id=1239244489 instance=ExtResource("13_0sind")]
-position = Vector2(435.00003, 777)
-scale = Vector2(0.15, 0.15)
+[node name="AnimPlayer" type="CanvasLayer" parent="." unique_id=1777753971]
+layer = 100
 
-[node name="Wallet2" parent="." unique_id=1919033902 instance=ExtResource("13_0sind")]
-position = Vector2(4532, 777)
-scale = Vector2(0.15, 0.15)
+[node name="GameOver" type="VideoStreamPlayer" parent="AnimPlayer" unique_id=1863830381]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stream = ExtResource("19_dhadk")
+autoplay = true
+expand = true
+
+[node name="DayChange" type="VideoStreamPlayer" parent="AnimPlayer" unique_id=552393705]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("20_f081r")
+autoplay = true
+expand = true
+
+[node name="Ending" type="VideoStreamPlayer" parent="AnimPlayer" unique_id=1016243324]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+stream = ExtResource("23_o00gv")
+expand = true
+
+[node name="InputBlocker" type="CanvasLayer" parent="." unique_id=157622803]
+layer = 50
+script = ExtResource("21_3xgbf")
+
+[node name="Blocker" type="Control" parent="InputBlocker" unique_id=1603504264]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true

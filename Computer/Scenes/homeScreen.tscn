@@ -6,12 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://8j7a1wcrtmia" path="res://Computer/Assets/Images/yakuBank.png" id="3_8xth1"]
 [ext_resource type="Script" uid="uid://grwsbws4fufd" path="res://Computer/Scripts/bankIcon.gd" id="3_jj5ry"]
 [ext_resource type="Script" uid="uid://fwcaala8nwmx" path="res://Computer/Scripts/settingsIcon.gd" id="4_gmedl"]
+[ext_resource type="Script" uid="uid://fgi7iswoarn" path="res://Globals/Scripts/hoverEffect.gd" id="4_thkh4"]
 [ext_resource type="Texture2D" uid="uid://blealr2wixyn8" path="res://Computer/Assets/Images/settings.png" id="5_2arur"]
 [ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="5_oxlpo"]
 [ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="6_j066c"]
 [ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="7_j2abv"]
 [ext_resource type="Texture2D" uid="uid://btrdg2c4aww1x" path="res://Computer/Assets/Images/powerButton.png" id="8_ba30q"]
 [ext_resource type="Script" uid="uid://balvfiwksi0rb" path="res://Computer/Scripts/shutdownButton.gd" id="9_ba30q"]
+[ext_resource type="Script" uid="uid://bu6ds78oa2nwx" path="res://Computer/Scripts/sfx.gd" id="14_0c84q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tqlos"]
 shader = ExtResource("5_oxlpo")
@@ -95,7 +97,10 @@ texture_hover = ExtResource("1_p2x52")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_jj5ry")
-targetScene = "uid://dj2tr11m3hst"
+targetScene = "uid://dui12cv2yxkog"
+
+[node name="hoverEffect" type="Node" parent="VBoxContainer/MarginContainer/GridContainer/pong" unique_id=748905272]
+script = ExtResource("4_thkh4")
 
 [node name="bank" type="TextureButton" parent="VBoxContainer/MarginContainer/GridContainer" unique_id=399757402]
 custom_minimum_size = Vector2(120, 120)
@@ -109,6 +114,9 @@ stretch_mode = 5
 script = ExtResource("3_jj5ry")
 targetScene = "uid://bqvsn7jwil7wl"
 
+[node name="hoverEffect" type="Node" parent="VBoxContainer/MarginContainer/GridContainer/bank" unique_id=772521195]
+script = ExtResource("4_thkh4")
+
 [node name="settings" type="TextureButton" parent="VBoxContainer/MarginContainer/GridContainer" unique_id=366246549]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
@@ -119,6 +127,9 @@ texture_hover = ExtResource("5_2arur")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("4_gmedl")
+
+[node name="hoverEffect" type="Node" parent="VBoxContainer/MarginContainer/GridContainer/settings" unique_id=916376186]
+script = ExtResource("4_thkh4")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2066392065]
 layout_mode = 2
@@ -137,6 +148,9 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("9_ba30q")
 targetScene = "uid://cwh4w7o5fcp0o"
+
+[node name="hoverEffect" type="Node" parent="VBoxContainer/VBoxContainer/ColorRect/shutdown" unique_id=1504376164]
+script = ExtResource("4_thkh4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1604315561]
 layer = 10
@@ -159,3 +173,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_j2abv")
+
+[node name="sfx" type="Node" parent="." unique_id=1873438478]
+script = ExtResource("14_0c84q")

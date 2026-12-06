@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="yakuPong"
-run/main_scene="uid://cwh4w7o5fcp0o"
+run/main_scene="uid://chtgl083j5kra"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -21,11 +21,17 @@ sceneManager="*uid://btplyae2ii4wh"
 gameState="*uid://b5ardxqkvejy8"
 settings="*uid://bpaopvnm7uacm"
 itemDB="*uid://qhoixp3o23i6"
+audio="*uid://dy7ebxqb3y6uk"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[gui]
+
+theme/custom_font="uid://nhn6y4onnrrm"
 
 [input]
 

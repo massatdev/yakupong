@@ -11,6 +11,11 @@ var quotaIndex: int = 0
 var activeEffects: Array[Dictionary] = []
 var stress: int = 0
 var itemStates: Dictionary = {}  # id -> state, contoh: {"coffeeMachine": 2}
+var shopStock: Array[String] = []
+var quotaPaid: bool = false
+var pendingDiscounts: Array = []   # antre, aktif di roll berikutnya
+var activeDiscounts: Array = []    # berlaku di stok toko sekarang
+var pongPlayed := false
 
 const savePath := "user://run.json"
 
@@ -26,6 +31,11 @@ func toDict() -> Dictionary:
 		"activeEffects": activeEffects,
 		"stress": stress,
 		"itemStates": itemStates,
+		"shopStock": shopStock,
+		"quotaPaid": quotaPaid,
+		"pendingDiscounts": pendingDiscounts,
+		"activeDiscounts": activeDiscounts,
+		"pongPlayed": pongPlayed,
 	}
 
 func save() -> void:
@@ -53,6 +63,11 @@ static func load() -> RunState:
 	run.activeEffects.assign(data.get("activeEffects", []))
 	run.stress = int(data.get("stress", 0))
 	run.itemStates = data.get("itemStates", {})
+	run.shopStock.assign(data.get("shopStock", []))
+	run.quotaPaid = data.get("quotaPaid", false)
+	run.pendingDiscounts = data.get("pendingDiscounts", [])
+	run.activeDiscounts = data.get("activeDiscounts", [])
+	run.pongPlayed = data.get("pongPlayed", false)
 	return run
 
 static func hasSave() -> bool:

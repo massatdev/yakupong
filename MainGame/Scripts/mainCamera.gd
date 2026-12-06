@@ -34,16 +34,17 @@ func _ready():
 	targetPos = position
 
 func _input(event):
-	if event.is_action_pressed("zoomHold"):
+	if event.is_action_pressed("zoomHold") and not gameState.inputLocked:
 		tweenZoomTo(zoomMax, holdZoomInTime)
 	elif event.is_action_released("zoomHold"):
 		tweenZoomTo(baseZoom, holdZoomOutTime)
 
 func _process(delta):
-	if Input.is_action_just_pressed("camMoveLeft"):
-		pan(-1)
-	if Input.is_action_just_pressed("camMoveRight"):
-		pan(1)
+	if not gameState.inputLocked:
+		if Input.is_action_just_pressed("camMoveLeft"):
+			pan(-1)
+		if Input.is_action_just_pressed("camMoveRight"):
+			pan(1)
 
 	var viewportSize = get_viewport_rect().size
 	var mousePos = get_viewport().get_mouse_position()

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dgxp55cmwimts"]
 
 [ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_4u5xp"]
-[ext_resource type="Texture2D" uid="uid://b8l3ooe10ql5t" path="res://icon.svg" id="1_fg1q1"]
+[ext_resource type="Texture2D" uid="uid://m1c6q2medbhm" path="res://MainGame/Assets/Images/Items/coffee_beans.png" id="1_fg1q1"]
 
 [resource]
 script = ExtResource("1_4u5xp")
