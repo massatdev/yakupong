@@ -96,7 +96,7 @@ texture_hover = ExtResource("1_p2x52")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_jj5ry")
-targetScene = "uid://dj2tr11m3hst"
+targetScene = "uid://dui12cv2yxkog"
 
 [node name="hoverEffect" type="Node" parent="VBoxContainer/MarginContainer/GridContainer/pong" unique_id=748905272]
 script = ExtResource("4_thkh4")

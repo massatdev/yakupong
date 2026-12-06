@@ -5,6 +5,7 @@ signal runChanged
 signal dialogueRequested(text: String)
 signal shopToggled
 signal dialogueFinished
+signal gameOverTriggered
 
 const quotaTargets: Array[int] = [100, 400, 1000, 3000, 8000]
 const daysPerQuota: int = 3
@@ -15,6 +16,7 @@ const maxConsumables: int = 5
 const manekinekoMultiplier: int = 20
 const shopSize: int = 5
 const yenPerCoin: int = 100
+var lastRunSummary: Dictionary = {}
 
 enum SubmitResult { OK, NOT_ENOUGH, ALREADY_PAID }
 
@@ -59,13 +61,20 @@ func endDay() -> void:
 
 	if run.daysUntilQuota <= 0:
 		if not resolveQuota():
-			endRun()
-			# pindah ke scene game over
+			triggerGameOver()
 			return
 
 	rollShopStock()
 	saveRun()
 	notifyChanged()
+
+func triggerGameOver() -> void:
+	lastRunSummary = {
+		"day": run.currentDay,
+		"quota": run.quotaIndex + 1,
+	}
+	RunState.deleteSave()   # hapus save sekarang, supaya quit saat animasi tidak bisa Continue
+	gameOverTriggered.emit()
 
 func submitQuota() -> SubmitResult:
 	if run == null:
