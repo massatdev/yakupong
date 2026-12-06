@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://lo0027h0ju42"]
 
-<<<<<<<< Updated upstream:scenes/paddle.tscn
-[ext_resource type="Script" uid="uid://cd4n61r6xwlsj" path="res://scripts/paddle.gd" id="1_3xiby"]
-========
 [ext_resource type="Script" uid="uid://cd4n61r6xwlsj" path="res://Pong/Scripts/playerPaddle.gd" id="1_3xiby"]
->>>>>>>> Stashed changes:scenes/playerPaddle.tscn
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7wee"]
 size = Vector2(24, 150)

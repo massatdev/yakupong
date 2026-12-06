@@ -1,10 +1,5 @@
 [gd_scene format=3 uid="uid://dj2tr11m3hst"]
 
-<<<<<<< Updated upstream:scenes/pong.tscn
-[ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://scenes/paddle.tscn" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="PackedScene" uid="uid://ge4x40j0tsap" path="res://scenes/ball.tscn" id="3_jyhfs"]
-=======
 [ext_resource type="Script" uid="uid://5vf4x18lc4mi" path="res://Pong/Scripts/mainPong.gd" id="1_a5jqo"]
 [ext_resource type="PackedScene" uid="uid://lo0027h0ju42" path="res://Pong/Scenes/playerPaddle.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://4quqsgppblpt" path="res://Pong/Scenes/enemyPaddle.tscn" id="3_8je0i"]
@@ -21,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://btvnv2s4fdvi" path="res://Pong/Scripts/EnemyDatas/juggernautEnemy.tres" id="14_51b37"]
 [ext_resource type="PackedScene" uid="uid://b633oecvq6va4" path="res://Pong/Scenes/enemyCard.tscn" id="15_ik7ai"]
 [ext_resource type="PackedScene" uid="uid://dvd8viprwrues" path="res://Pong/Scenes/sessionSummary.tscn" id="15_w62jt"]
->>>>>>> Stashed changes:Pong/Scenes/pong.tscn
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xo7i"]
 size = Vector2(100, 1200)
