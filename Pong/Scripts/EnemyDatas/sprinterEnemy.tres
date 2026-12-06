@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://bp3q83w3ra8u5"]
+
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_1o8a4"]
+[ext_resource type="Texture2D" uid="uid://cy5xkrndmotox" path="res://assets/EnemyCard/commonEnemiesProfile1.png" id="1_icrnr"]
+
+[resource]
+script = ExtResource("1_1o8a4")
+enemyName = "Sprinter"
+portrait = ExtResource("1_icrnr")
+baseRate = 175
+paddleColor = Color(0.9843137, 0.7490196, 0.14117648, 1)
+moveSpeed = 880
+acceleration = 4500
+reactionInterval = 0.4
+metadata/_custom_type_script = "uid://djo6fru4cm170"

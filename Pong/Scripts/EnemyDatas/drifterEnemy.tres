@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://cp43j8xb04706"]
+
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_fhdea"]
+[ext_resource type="Texture2D" uid="uid://bx2p22lal0u3f" path="res://assets/EnemyCard/commonEnemiesProfile2.png" id="1_vn1i6"]
+
+[resource]
+script = ExtResource("1_fhdea")
+enemyName = "Drifter"
+portrait = ExtResource("1_vn1i6")
+baseRate = 150
+paddleColor = Color(0.21960784, 0.7411765, 0.972549, 1)
+moveSpeed = 780
+acceleration = 650
+aimInaccuracy = 30.0
+reactionInterval = 0.22
+trackBallRetreating = true
+metadata/_custom_type_script = "uid://djo6fru4cm170"

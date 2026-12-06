@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://ccy3f40capgsb"]
+
+[ext_resource type="Texture2D" uid="uid://bx2p22lal0u3f" path="res://assets/EnemyCard/commonEnemiesProfile2.png" id="1_kjg16"]
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="2_2tnfe"]
+
+[resource]
+script = ExtResource("2_2tnfe")
+enemyName = "Slacker"
+portrait = ExtResource("1_kjg16")
+maxHealth = 200
+paddleColor = Color(0.5803922, 0.6392157, 0.72156864, 1)
+moveSpeed = 480
+acceleration = 2200
+aimInaccuracy = 65.0
+reactionInterval = 0.45
+metadata/_custom_type_script = "uid://djo6fru4cm170"

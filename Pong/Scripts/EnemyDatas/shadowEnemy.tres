@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="enemyData" format=3 uid="uid://b5301scssjctr"]
+
+[ext_resource type="Texture2D" uid="uid://cy5xkrndmotox" path="res://assets/EnemyCard/commonEnemiesProfile1.png" id="1_4c6vf"]
+[ext_resource type="Script" uid="uid://djo6fru4cm170" path="res://Pong/Scripts/enemyData.gd" id="1_exuei"]
+
+[resource]
+script = ExtResource("1_exuei")
+enemyName = "Shadow"
+portrait = ExtResource("1_4c6vf")
+baseRate = 175
+paddleColor = Color(0.65882355, 0.33333334, 0.96862745, 1)
+moveSpeed = 540
+acceleration = 3500
+aimInaccuracy = 20.0
+reactionInterval = 0.08
+trackBallRetreating = true
+metadata/_custom_type_script = "uid://djo6fru4cm170"

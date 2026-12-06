@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://lo0027h0ju42"]
 
-[ext_resource type="Script" uid="uid://cd4n61r6xwlsj" path="res://Pong/Scripts/paddle.gd" id="1_3xiby"]
+[ext_resource type="Script" uid="uid://cd4n61r6xwlsj" path="res://Pong/Scripts/playerPaddle.gd" id="1_3xiby"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7wee"]
-size = Vector2(20, 100)
+size = Vector2(24, 150)
 
 [node name="paddle" type="CharacterBody2D" unique_id=867840305]
 script = ExtResource("1_3xiby")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1882928243]
-offset_right = 20.0
-offset_bottom = 100.0
+offset_left = -12.0
+offset_top = -75.0
+offset_right = 12.0
+offset_bottom = 75.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=245652230]
-position = Vector2(10, 50)
 shape = SubResource("RectangleShape2D_y7wee")
