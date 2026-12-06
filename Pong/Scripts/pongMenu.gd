@@ -30,10 +30,10 @@ func onButtonUnfocused(btn: Button) -> void:
 	btn.text = baseLabels[btn]
 
 func onPlayPressed() -> void:
-	if gameScenePath.is_empty():
+	if pongScenePath.is_empty():
 		push_error("Game scene path is not assigned on MainMenu!")
 		return
-	get_tree().change_scene_to_file(gameScenePath)
+	get_tree().change_scene_to_file(pongScenePath)
 
 func onQuitPressed() -> void:
 	get_tree().change_scene_to_file(exitScene)

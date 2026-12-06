@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bdacingd7g2y4"]
+
+[ext_resource type="Script" uid="uid://ci3f8rltmftlb" path="res://MainMenu/Scripts/settingsMenu.gd" id="1_lb8bh"]
+
+[node name="settingsMenu" type="Control" unique_id=1449832458]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lb8bh")
+
+[node name="dimBackground" type="ColorRect" parent="." unique_id=585068293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.74509805)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=170518209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="titleLabel" type="Label" parent="VBoxContainer" unique_id=1975492334]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="volumeRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1682651763]
+layout_mode = 2
+alignment = 1
+
+[node name="volumeLabel" type="Label" parent="VBoxContainer/volumeRow" unique_id=171444672]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "> Master Volume"
+
+[node name="masterSlider" type="HSlider" parent="VBoxContainer/volumeRow" unique_id=1820128349]
+custom_minimum_size = Vector2(260, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="volumeValueLabel" type="Label" parent="VBoxContainer/volumeRow" unique_id=2023050336]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "100%"
+
+[node name="fullscreenRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1059254826]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="fullscreenLabel" type="Label" parent="VBoxContainer/fullscreenRow" unique_id=1015812341]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "> Fullscreen"
+
+[node name="fullscreenToggle" type="CheckButton" parent="VBoxContainer/fullscreenRow" unique_id=570341596]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+
+[node name="closeButton" type="Button" parent="VBoxContainer" unique_id=1323885470]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "> BACK"
+flat = true
