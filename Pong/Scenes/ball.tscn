@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ge4x40j0tsap"]
 
-[ext_resource type="Script" uid="uid://bfn47gefooyqm" path="res://scripts/ball.gd" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://bfn47gefooyqm" path="res://Pong/Scripts/ball.gd" id="1_7s4qf"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_8coow"]
 radius = 11.0

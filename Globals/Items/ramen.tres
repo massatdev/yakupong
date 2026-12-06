@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ct4v23csgachd"]
+
+[ext_resource type="Texture2D" uid="uid://dod3mgcpfxiex" path="res://MainGame/Assets/Images/Items/ramen.png" id="1_f2xpo"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_rt133"]
+
+[resource]
+script = ExtResource("1_rt133")
+id = "ramen"
+displayName = "Ramen"
+price = 2
+icon = ExtResource("1_f2xpo")
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"
