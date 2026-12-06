@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dsd3uboicbccj"]
+
+[ext_resource type="Script" uid="uid://clx6o13ul6m5k" path="res://MainMenu/Scripts/creditsMenu.gd" id="1_rkiox"]
+
+[node name="creditsMenu" type="Control" unique_id=1449832458]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rkiox")
+
+[node name="dimBackground" type="ColorRect" parent="." unique_id=585068293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.74509805)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=170518209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="titleLabel" type="Label" parent="VBoxContainer" unique_id=1975492334]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=984675509]
+layout_mode = 2
+
+[node name="teamLabel" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=1354484344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "TEAM"
+horizontal_alignment = 1
+
+[node name="teamCredits" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=985717238]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "dukeowl21 - Lead Programmer
+numr_7 - Programmer
+f.kayden - Artist, Sound Designer
+jeje4867 - Artist"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer" unique_id=1380544572]
+layout_mode = 2
+
+[node name="assetLabel" type="Label" parent="VBoxContainer/VBoxContainer2" unique_id=1198627279]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "ASSETS"
+horizontal_alignment = 1
+
+[node name="assetCredits" type="RichTextLabel" parent="VBoxContainer/VBoxContainer2" unique_id=1954089104]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[url=https://www.1001fonts.com/matrixtype-font.html]MatrixText Display Bold by GGBotNet[/url]
+[url=https://www.youtube.com/watch?v=DnyhjlBoSOQ]Death Bell Sound Effect[/url]
+[url=https://www.youtube.com/watch?v=V7Omwr5RzHU]Service Bell Sound Effect[/url]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="closeButton" type="Button" parent="VBoxContainer" unique_id=1323885470]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "> BACK"
+flat = true
