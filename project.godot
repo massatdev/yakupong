@@ -21,6 +21,7 @@ sceneManager="*uid://btplyae2ii4wh"
 gameState="*uid://b5ardxqkvejy8"
 settings="*uid://bpaopvnm7uacm"
 itemDB="*uid://qhoixp3o23i6"
+audio="*uid://dy7ebxqb3y6uk"
 
 [display]
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://pf0gdtlw7cuq"]
+
+[ext_resource type="Texture2D" uid="uid://btlmh6xi3wuqa" path="res://MainGame/Assets/Images/Items/water.png" id="1_73lox"]
+[ext_resource type="Script" uid="uid://bvdykl6yq2wxe" path="res://Globals/Scripts/itemData.gd" id="1_yxk7t"]
+
+[resource]
+script = ExtResource("1_yxk7t")
+id = "water"
+displayName = "Water"
+price = 2
+icon = ExtResource("1_73lox")
+creditMult = 1.5
+useSound = "gulp"
+metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

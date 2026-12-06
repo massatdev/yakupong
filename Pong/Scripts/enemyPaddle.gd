@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	var diff:= targetY - global_position.y
 	var desiredSpeed:= 0.0
 	if abs(diff) > 10.0:
-		desiredSpeed = signf(diff) * (data.moveSpeed * difficultyScale)
+		desiredSpeed = signf(diff) * ((data.moveSpeed * gameState.getTimeScale()) * difficultyScale)
 	
 	velocity.y = move_toward(velocity.y, desiredSpeed, data.acceleration * delta)
 	move_and_slide()

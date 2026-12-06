@@ -1,11 +1,14 @@
 extends Node
 
 var run: RunState
+
 signal runChanged
 signal dialogueRequested(text: String)
 signal shopToggled
 signal dialogueFinished
 signal gameOverTriggered
+signal dialogueHideRequested
+signal inputLockChanged(locked: bool)
 
 const quotaTargets: Array[int] = [100, 400, 1000, 3000, 8000]
 const daysPerQuota: int = 3
@@ -17,18 +20,23 @@ const manekinekoMultiplier: int = 20
 const shopSize: int = 5
 const yenPerCoin: int = 100
 var lastRunSummary: Dictionary = {}
+var inputLocked := false
+
 
 enum SubmitResult { OK, NOT_ENOUGH, ALREADY_PAID }
 
 func newRun() -> void:
 	run = RunState.new()
 	run.credits = 10
+	inputLocked = false
+	run.pongPlayed = false
 	run.save()
 	rollShopStock()
 	notifyChanged()
 
 func continueRun() -> bool:
 	run = RunState.load()
+	inputLocked = false
 	notifyChanged()
 	return run != null
 
@@ -51,26 +59,29 @@ func getQuotaTarget() -> int:
 	var i := mini(run.quotaIndex, quotaTargets.size() - 1)
 	return quotaTargets[i]
 
-func endDay() -> void:
+func endDay() -> bool:
 	if run == null:
-		return
+		return false
+	run.pongPlayed = false
 	run.currentDay += 1
 	run.daysUntilQuota -= 1
+	var stressGain := int(round(1 * getStressMultiplier()))
 	tickEffects()
-	changeStress(1)
+	changeStress(stressGain)
 
 	if run.daysUntilQuota <= 0:
 		if not resolveQuota():
 			triggerGameOver()
-			return
-
+			return true
+	
 	rollShopStock()
 	saveRun()
 	notifyChanged()
+	return false
 
 func triggerGameOver() -> void:
 	lastRunSummary = {
-		"day": run.currentDay,
+		"day": run.currentDay - 1,
 		"quota": run.quotaIndex + 1,
 	}
 	RunState.deleteSave()   # hapus save sekarang, supaya quit saat animasi tidak bisa Continue
@@ -108,14 +119,14 @@ func buyItem(id: String) -> bool:
 	var item := itemDB.getItem(id)
 	if item == null:
 		return false
+	var price := getPrice(id)
 	if not run.shopStock.has(id):
 		return false
 	if run.coins < item.price:
 		return false
 	if item.type == ItemData.ItemType.CONSUMABLE and run.consumables.size() >= maxConsumables:
 		return false
-
-	run.coins -= item.price
+	run.coins -= price
 	if item.type == ItemData.ItemType.CONSUMABLE:
 		run.consumables.append(id)
 	else:
@@ -124,6 +135,8 @@ func buyItem(id: String) -> bool:
 			run.itemStates[id] = item.maxCharges
 
 	run.shopStock.erase(id)
+	# voucher (bukan "all") terpakai di pembelian pertama
+	run.activeDiscounts = run.activeDiscounts.filter(func(d): return d["all"])
 
 	saveRun()
 	notifyChanged()
@@ -142,10 +155,24 @@ func useConsumable(id: String) -> bool:
 		if not refillItem(item.refillsItemId):
 			return false  # gagal, consumable nggak kepakai
 		run.consumables.remove_at(index)
+	elif item.shopDiscountMult != 1.0:
+		run.pendingDiscounts.append({
+			"mult": item.shopDiscountMult,
+			"all": item.discountAllItems,
+		})
+		run.consumables.remove_at(index)
 	else:
 		run.consumables.remove_at(index)
-		run.activeEffects.append({"id": id, "daysLeft": item.durationDays})
-
+		var entry := {"id": id, "daysLeft": item.durationDays}
+		if item.rollsD20:
+			entry["roll"] = randi_range(1, 20)
+		run.activeEffects.append(entry)
+		if item.instantCreditMult != 1.0:
+			run.credits = int(round(run.credits * item.instantCreditMult))
+	
+	if item.useSound != "":
+		audio.play(item.useSound)
+	
 	saveRun()
 	notifyChanged()
 	return true
@@ -174,7 +201,8 @@ func useCoffeeMachine(id: String) -> bool:
 	if getCharges(id) <= 0:
 		return false
 	run.itemStates[id] = getCharges(id) - 1
-	changeStress(-coffeeStressReduction)
+	audio.play("gulp")
+	changeStress(-coffeeStressReduction)	
 	saveRun()
 	notifyChanged()
 	return true
@@ -189,13 +217,22 @@ func sayAndWait(text: String) -> void:
 func hasItem(id: String) -> bool:
 	return run != null and run.permanentItems.has(id)
 
-func getCreditMultiplier() -> int:
+func getCreditMultiplier() -> float:
+	var m := 1.0
 	if hasItem("manekineko"):
-		return manekinekoMultiplier
-	return 1
+		m *= manekinekoMultiplier
+	for e in run.activeEffects:
+		var item := itemDB.getItem(e["id"])
+		if item:
+			m *= item.creditMult
+		if e.has("roll"):
+			m *= float(e["roll"])
+		if e.get("yakuzaDefeated", false):
+			m *= item.creditMultAfterYakuza
+	return m
 
 func addCreditsFromPong(baseAmount: int) -> int:
-	var gained := baseAmount * getCreditMultiplier()
+	var gained := int(round(baseAmount * getCreditMultiplier()))
 	run.credits += gained
 	saveRun()
 	notifyChanged()
@@ -206,6 +243,8 @@ func shouldForceSpecialEnemy() -> bool:
 
 func rollShopStock() -> void:
 	var ids: Array = []
+	run.activeDiscounts = run.pendingDiscounts.duplicate()
+	run.pendingDiscounts.clear()
 	for id in itemDB.items.keys():
 		var item: ItemData = itemDB.items[id]
 		if item.type == ItemData.ItemType.PERMANENT and run.permanentItems.has(id):
@@ -213,6 +252,15 @@ func rollShopStock() -> void:
 		ids.append(id)
 	ids.shuffle()
 	run.shopStock.assign(ids.slice(0, shopSize))
+
+func getPrice(id: String) -> int:
+	var item := itemDB.getItem(id)
+	if item == null:
+		return 0
+	var m := 1.0
+	for d in run.activeDiscounts:
+		m *= float(d["mult"])
+	return maxi(1, roundi(item.price * m))
 
 func formatYen(coins: int) -> String:
 	return "¥%s" % formatThousands(coins * yenPerCoin)
@@ -227,3 +275,36 @@ func formatThousands(value: int) -> String:
 		if count % 3 == 0 and i > 0:
 			result = "," + result
 	return result
+
+func getStressMultiplier() -> float:
+	var m := 1.0
+	for e in run.activeEffects:
+		var item := itemDB.getItem(e["id"])
+		if item:
+			m *= item.stressMult
+	return m
+
+func notifyYakuzaDefeated() -> void:
+	for e in run.activeEffects:
+		e["yakuzaDefeated"] = true
+	saveRun()
+
+func getTimeScale() -> float:
+	var s := 1.0
+	if run == null:
+		return s
+	for e in run.activeEffects:
+		var item := itemDB.getItem(e["id"])
+		if item:
+			s *= item.timeScale
+	if run.stress > 3:
+		s *= 1.5
+	return s
+
+func setInputLocked(value: bool) -> void:
+	inputLocked = value
+	inputLockChanged.emit(value)
+
+func markPongPlayed() -> void:
+	run.pongPlayed = true
+	saveRun()

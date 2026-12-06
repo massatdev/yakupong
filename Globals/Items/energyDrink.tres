@@ -9,4 +9,5 @@ id = "energyDrink"
 displayName = "Energy Drink"
 price = 2
 icon = ExtResource("1_v7l8m")
+useSound = "soda"
 metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

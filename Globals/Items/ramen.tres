@@ -9,4 +9,6 @@ id = "ramen"
 displayName = "Ramen"
 price = 2
 icon = ExtResource("1_f2xpo")
+creditMult = 1.5
+useSound = "gulp"
 metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

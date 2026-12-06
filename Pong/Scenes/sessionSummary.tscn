@@ -1,6 +1,41 @@
 [gd_scene format=3 uid="uid://dvd8viprwrues"]
 
 [ext_resource type="Script" uid="uid://cufehcg70glkj" path="res://Pong/Scripts/sessionSummary.gd" id="1_q6k3w"]
+[ext_resource type="Shader" uid="uid://cfi7iy7pmnkf8" path="res://Globals/Assets/Shaders/vhsShader.gdshader" id="2_wqowa"]
+[ext_resource type="Shader" uid="uid://e0113xvryc8u" path="res://Globals/Assets/Shaders/vignette.gdshader" id="3_sbac5"]
+[ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="4_l7anj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j2bso"]
+shader = ExtResource("2_wqowa")
+shader_parameter/pixel_size = 2.0
+shader_parameter/lod_blur = 0.7
+shader_parameter/chroma_offset_px = 0.8
+shader_parameter/saturation = 0.78
+shader_parameter/contrast = 0.9
+shader_parameter/shadow_lift = 0.06
+shader_parameter/scanline_strength = 0.04
+shader_parameter/vignette_strength = 0.1
+shader_parameter/noise_strength = 0.025
+shader_parameter/noise_speed = 18.0
+shader_parameter/base_jitter_px = 0.08
+shader_parameter/base_jitter_speed = 12.0
+shader_parameter/glitchiness = 0.18
+shader_parameter/glitch_rate = 6.0
+shader_parameter/glitch_shift_px = 1.8
+shader_parameter/glitch_window_min = 0.03
+shader_parameter/glitch_window_max = 0.1
+shader_parameter/blue_band_start_y = 0.45
+shader_parameter/blue_band_speed = 0.06
+shader_parameter/blue_band_width = 0.035
+shader_parameter/blue_band_strength = 0.1
+shader_parameter/blue_band_glitch = 0.25
+shader_parameter/blue_band_distort_px = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eig7i"]
+shader = ExtResource("3_sbac5")
+shader_parameter/innerRadius = 0.400000019
+shader_parameter/softness = 0.25000001117647996
+shader_parameter/vignetteColor = Color(0, 0, 0, 1)
 
 [node name="sessionSummary" type="Control" unique_id=1620934205]
 layout_mode = 3
@@ -61,3 +96,27 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 28
 text = "> EXIT TO MENU
 "
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=899316793]
+layer = 10
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=1704199079]
+material = SubResource("ShaderMaterial_j2bso")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=698535317]
+material = SubResource("ShaderMaterial_eig7i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_l7anj")
+metadata/_edit_lock_ = true

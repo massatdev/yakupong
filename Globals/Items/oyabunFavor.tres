@@ -5,8 +5,11 @@
 
 [resource]
 script = ExtResource("1_lfusi")
-id = "oyabunfavor"
+id = "oyabunFavor"
 displayName = "Oyabun's Favor"
 price = 5
 icon = ExtResource("1_awmum")
+durationDays = 3
+creditMult = 5.0
+stressMult = 2.0
 metadata/_custom_type_script = "uid://bvdykl6yq2wxe"

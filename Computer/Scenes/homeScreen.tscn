@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://b1jkxmc15ytni" path="res://MainGame/Scripts/vignetteController.gd" id="7_j2abv"]
 [ext_resource type="Texture2D" uid="uid://btrdg2c4aww1x" path="res://Computer/Assets/Images/powerButton.png" id="8_ba30q"]
 [ext_resource type="Script" uid="uid://balvfiwksi0rb" path="res://Computer/Scripts/shutdownButton.gd" id="9_ba30q"]
+[ext_resource type="Script" uid="uid://bu6ds78oa2nwx" path="res://Computer/Scripts/sfx.gd" id="14_0c84q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tqlos"]
 shader = ExtResource("5_oxlpo")
@@ -172,3 +173,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_j2abv")
+
+[node name="sfx" type="Node" parent="." unique_id=1873438478]
+script = ExtResource("14_0c84q")

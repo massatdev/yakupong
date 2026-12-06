@@ -1,7 +1,7 @@
 extends Control
 
-@export_file("*.tscn") var pongScenePath:String = "res://Pong/Scenes/pong.tscn"
-@export_file("*.tscn") var monitorScenePath:String = "res://Computer/Scenes/homescreen.tscn"
+@export_file("*.tscn") var gameScenePath: String = "res://Pong/Scenes/pong.tscn"
+@export_file("*.tscn") var exitScene: String
 
 @onready var playButton: Button = $MarginContainer/VBoxContainer/buttonList/playButton
 @onready var quitButton: Button = $MarginContainer/VBoxContainer/buttonList/quitButton
@@ -36,7 +36,4 @@ func onPlayPressed() -> void:
 	get_tree().change_scene_to_file(pongScenePath)
 
 func onQuitPressed() -> void:
-	if monitorScenePath.is_empty():
-		push_warning("monitorScenePath is not assigned!")
-		return
-	get_tree().change_scene_to_file(monitorScenePath)
+	get_tree().change_scene_to_file(exitScene)
